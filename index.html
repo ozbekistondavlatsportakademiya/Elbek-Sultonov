@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elbek Sultonov — Parij-2024 Paralimpiya Chempioni</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Orbitron (kosmik/sport aksentlari uchun) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Asosiy rang o'zgaruvchilari */
+    :root {
+      --bg-cosmic: #050510;
+      --bg-card: rgba(13, 14, 34, 0.72);
+      --neon-gold: #FFD700;
+      --neon-cyan: #00F3FF;
+      --neon-purple: #BC13FE;
+      --neon-silver: #C0C0C0;
+      --neon-bronze: #CD7F32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-cosmic);
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    /* Kosmik yulduzlar va tumanlik foni */
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(188, 19, 254, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(0, 243, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 215, 0, 0.11) 0%, transparent 50%),
+        linear-gradient(180deg, #04040c 0%, #09091d 50%, #050510 100%);
+    }
+
+    /* Suzib yuruvchi neon sharlar */
+    .neon-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      z-index: -1;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--neon-purple);
+      top: 8%;
+      left: -60px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--neon-cyan);
+      top: 42%;
+      right: -90px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--neon-gold);
+      bottom: 5%;
+      left: 22%;
+      opacity: 0.25;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(40px, -35px, 0) scale(1.1);
+      }
+      100% {
+        transform: translate3d(-30px, 45px, 0) scale(0.95);
+      }
+    }
+
+    /* Kosmik yulduzlar qatlami */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism va neon chegarali kartochkalar */
+    .neon-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 243, 255, 0.04);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .neon-card:hover {
+      border-color: rgba(0, 243, 255, 0.65);
+      box-shadow: 0 18px 50px rgba(0, 243, 255, 0.16), inset 0 0 24px rgba(188, 19, 254, 0.12);
+    }
+
+    .neon-card-gold {
+      border-color: rgba(255, 215, 0, 0.35);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(255, 215, 0, 0.06);
+    }
+
+    .neon-card-gold:hover {
+      border-color: rgba(255, 215, 0, 0.85);
+      box-shadow: 0 18px 55px rgba(255, 215, 0, 0.22), inset 0 0 28px rgba(255, 215, 0, 0.12);
+    }
+
+    .neon-card-purple {
+      border-color: rgba(188, 19, 254, 0.35);
+    }
+
+    .neon-card-purple:hover {
+      border-color: rgba(188, 19, 254, 0.85);
+      box-shadow: 0 18px 55px rgba(188, 19, 254, 0.22);
+    }
+
+    /* 3D Tilt ichidagi yorug'lik jilosi (Glare) */
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Porlab turuvchi neon matnlar */
+    .glow-cyan {
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.55);
+    }
+
+    .glow-gold {
+      text-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+    }
+
+    .glow-purple {
+      text-shadow: 0 0 14px rgba(188, 19, 254, 0.6);
+    }
+
+    /* Sportchi surati ramkasi uchun aylanuvchi neon halqa */
+    .avatar-ring {
+      position: relative;
+      padding: 4px;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, var(--neon-gold), var(--neon-cyan), var(--neon-purple), var(--neon-gold));
+      background-size: 300% 300%;
+      animation: gradientBorder 6s ease infinite, floatSlow 6s ease-in-out infinite;
+      box-shadow: 0 0 35px rgba(0, 243, 255, 0.25), 0 0 60px rgba(255, 215, 0, 0.15);
+    }
+
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Til tugmalari aktiv holati */
+    .lang-btn {
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.25), rgba(188, 19, 254, 0.25));
+      border-color: var(--neon-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 243, 255, 0.45);
+    }
+
+    /* Vaqt chizig'i (Timeline) vertikal neon nuri */
+    .timeline-line {
+      background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-gold) 100%);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+    }
+
+    /* Podium ustunlari */
+    .podium-gold {
+      border-color: rgba(255, 215, 0, 0.65);
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.16) 0%, rgba(13, 14, 34, 0.85) 100%);
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.22);
+    }
+
+    .podium-silver {
+      border-color: rgba(192, 192, 192, 0.55);
+      background: linear-gradient(180deg, rgba(192, 192, 192, 0.12) 0%, rgba(13, 14, 34, 0.85) 100%);
+      box-shadow: 0 0 25px rgba(192, 192, 192, 0.15);
+    }
+
+    .podium-bronze {
+      border-color: rgba(205, 127, 50, 0.55);
+      background: linear-gradient(180deg, rgba(205, 127, 50, 0.14) 0%, rgba(13, 14, 34, 0.85) 100%);
+      box-shadow: 0 0 25px rgba(205, 127, 50, 0.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Kosmik fon va suzib yuruvchi neon sharlar -->
+  <div class="cosmic-bg"></div>
+  <canvas id="starfield"></canvas>
+  <div class="neon-orb orb-1"></div>
+  <div class="neon-orb orb-2"></div>
+  <div class="neon-orb orb-3"></div>
+
+  <!-- Yuqori shaffof navigatsiya va til almashtirgich (UZ / EN / RU) -->
+  <header class="sticky top-0 z-50 border-b border-cyan-500/20 bg-[#050510]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Shior banneri -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#FFD700] animate-pulse"></span>
+        <p id="motto-text" class="text-xs sm:text-sm font-bold tracking-wider uppercase text-cyan-300 glow-cyan">
+          CHEGARASIZ IRODA VA MATONAT RAMZLARI
+        </p>
+      </div>
+
+      <!-- 3 tilda almashtirish tugmalari -->
+      <nav aria-label="Language Switcher" class="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700/70">
+        <button
+          type="button"
+          onclick="setLanguage('uz')"
+          id="btn-uz"
+          class="lang-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider border border-transparent text-slate-300 hover:text-white cursor-pointer"
+        >
+          UZ
+        </button>
+        <button
+          type="button"
+          onclick="setLanguage('en')"
+          id="btn-en"
+          class="lang-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider border border-transparent text-slate-300 hover:text-white cursor-pointer"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          onclick="setLanguage('ru')"
+          id="btn-ru"
+          class="lang-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider border border-transparent text-slate-300 hover:text-white cursor-pointer"
+        >
+          RU
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-20 sm:space-y-28">
+
+    <!-- 1. ASOSIY EKRAN (HERO SECTION) -->
+    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Chap ustun: Sportchi ismi, unvoni va biografiyasi -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide shadow-[0_0_20px_rgba(255,215,0,0.18)]">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span id="hero-badge">PARIJ-2024 • F12 • 16,45 m</span>
+        </div>
+
+        <h1 id="hero-name" class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+          Elbek Sultonov
+        </h1>
+
+        <h2 id="hero-title" class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-300 to-purple-400 glow-gold">
+          Yadro uloqtirish bo‘yicha Paralimpiya chempioni (Parij-2024)
+        </h2>
+
+        <!-- Biografiya kartochkasi (3D tilt effektli) -->
+        <div class="tilt-card neon-card rounded-2xl p-6 sm:p-7">
+          <div class="tilt-glare"></div>
+          <p id="hero-bio" class="text-base sm:text-lg text-slate-200 leading-relaxed relative z-10">
+            Elbek Sultonov — 1995-yil 31-dekabrda Navoiy shahrida tavallud topgan. U O‘zbekiston para yengil atletika terma jamoasi a’zosi bo‘lib, 2016-yildan buyon professional sport bilan shug‘ullanib kelmoqda.
+          </p>
+
+          <!-- Hujjatdagi asosiy sanalar/faktlar mini-indikatorlari -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-700/60 relative z-10">
+            <div class="rounded-xl bg-slate-900/75 border border-cyan-500/25 p-3">
+              <div id="fact-birth-label" class="text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">Tavallud sanasi</div>
+              <div id="fact-birth-val" class="text-sm sm:text-base font-bold text-white mt-0.5">1995-yil 31-dekabr</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-purple-500/25 p-3">
+              <div id="fact-city-label" class="text-[11px] uppercase tracking-wider text-purple-400 font-semibold">Tavallud joyi</div>
+              <div id="fact-city-val" class="text-sm sm:text-base font-bold text-white mt-0.5">Navoiy shahri</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-amber-500/25 p-3">
+              <div id="fact-career-label" class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Professional faoliyat</div>
+              <div id="fact-career-val" class="text-sm sm:text-base font-bold text-white mt-0.5">2016-yildan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O'ng ustun: Sportchi surati uchun Base64 tayyor ramka -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="tilt-card avatar-ring w-full max-w-md">
+          <div class="tilt-glare rounded-2xl"></div>
+          <div class="relative rounded-[1.3rem] overflow-hidden bg-[#090a1c] aspect-[4/4.5] flex flex-col items-center justify-center">
+            <!-- ===================================================================== -->
+            <!-- DIQQAT: KOMPYUTERINGIZDAGI RASMNING BASE64 KODINI QUYIDAGI src ICHIGA -->
+            <!-- "RASM_BASE64_KODI_SHU_YERGA" O'RNIGA QO'YING                         -->
+            <!-- Masalan: src="data:image/jpeg;base64,/9j/4AAQSkZJRg..."               -->
+            <!-- ===================================================================== -->
+            <img
+              id="athlete-photo"
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAHEAqYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDsLPSq27PQ60tK02uhS1r141S6pzf9l1TvNKrsHgqhc2tdXtDl5Tg7nSqxLzw/XpD6bVO50qj6wPU8rm8P/wDTKmf2PXoV5pVUH0qoq4g2jE4abR6x7nR69Im02sq50qvLlVLOD+w1NDa1076VT7bSqx5gKFha11ulwUyw0muk03Ta55GJf0uCunsIKp2FrXQ2drWMixkMFXEgqZIKspDUAVkgqZIKspBUyQVAFbyaekdXNhp/k0FlPyKf9nq55NHl1GoFPy6f5FXPLp+yjUCh5FHkVc8un7KsgoeRTPs9X/Lo8ugszfIo8ir/AJNHk0AZrwVC8NarwVC8FAGO8FU5oK23gqm8FWQYk0FUJrWt6aOqzwVcSzE+y1MlrWl9lpnl11RIK32Wn+RUydamoLK32en/AGWrMdS0GmpkXNrVB9NrpHtaZ9krCRcTBSxoexrY8in+TXFI6uY55rWmPHV+8jqm9YmhT8umPBVxI6Y8dUZyM14KzbmxrpEgqtNBW8TA4+5saYkFbd5HVN4K69SSgkPz1vabY1WhjrodNgraJhI2NHgrsNNgrH0q1rrbC1rfUzNXTbSuhtrWs2wjreto6NSASCmTQVcoeOtAMSaxrHv7GuweCse/taz1A891K1rjNcsfv16jqVjXH6tY0ageG+J9N+d64PUoPLevY/E+m/JNXlepWv8ApL0ahznNzVQaf562L+1+/XN3H3qjlNoyN6wuvkrobC6rktN+5W9YR0gOts76tuzvq5K2krYtpPLTdWEjTU7Ozvq2LC6rgIdSre03UvuUzM9Cs7r5K2LCT7lcfpt98ldVpUn3KCDoYaspHUNtHWrDHQQZU0FZV/a/frrfJqndWP36APNdQg/eUV0GqaX++ooLOe021q+8NTWEH+jVZ8iurmLKCQ1Dc2tbf2SoXta25iDB+w0TabW39npk0dRzgcleWNYk1rXT6lWO8dRKZpEx5rWqc1jW88dQ+XWBepzE2m0Q2Nb00FMhtajnMws7GuhsNNpmm2NdPptrUakDLOxrbtrWrNtY1pQ2tYSApra1MkFX0tamS1qCygkNTeRV9IKekNRqBmpBT/IrSSCn+RRqBm/Z6Ps9aXkU/wCy0agZvkU/yKv+RR5FGoGb5FP8itL7PR9npcwGb5FM8itX7PR9kp6gZXkUz7PWr5FHkUagY/kUx4K2PIqF4asDBmgqtNBW9NBVOaCgDB8moXgrYeCqc0dXECg8FU5q1Xqhc10xIKlOoeOm1oWOSrKVWhq4n+roAe9QvJUNzJVN56g01Jv46e8lZr3VH2usJRL5xlzJVN6mmnqm8lYSN4yJvMqF5Kp+fT0krGJci/D9yqdzHV+H7tQzV1GBlTR1TeGtt6oTQVtEkzYY/wDSa6fS/wCCsF4fnrY0utzkkd/okf3K62zjrjNHnrsLCSuqJBt20dbFvWVZ1sW1EgJqmSOmQ/6upk6VGoB5dZtzHWtzVV46NQObv7WuS1W1rv7mOuV1WCjUjU8i8T2vyPXkusab/pL17rr1j5iPXnut6H89aBqeS6la/I9cNrEfz17HrGhy/PXAa9ofz0pFRMTS566exuq5hLX7LWxZyVgbnVW09XEuqx7ef5Kv20f8FYmmpZ8yr9hdfOlVobGnpH86UGh3+gz/AHK9F0X+CvNPDcfyJXqnh6D50oMJHSWcFbEMdVrOOr/l1ZmCR0/yKfDHU3l0EHP31j+8oq9c/eooLODs4K0ktaZbdqvpVllPyKZ5dX6hoAoPBWbeVsXMlc3q09QBlX9Zvl1ZeeoXqDQpzVDsNTTVW8ygzGeXVm2gqFOtbFhBQBpaba10+m2tZumwV09hDWEgLNna1pJa0+zgq+kFYgVkgp/2ernk0/yajUCgkFPSCr+ynpHRqBQ8in+XVzy6PLrICn5NP8mrnl0eXWuoFPy6PJq55dP8ujUCn5NHk1f2GjYayAoeTTPJq/5dHl1rqBQ8ujy6ueXR5dGoFB4KheCtLy6Z5FGoGU8FU5oK2HgqtNHVgYM0dZtzHW9cx1j3MdWBlTSVQmqzcVQeStoyAY9VnkoeSqb+bWgGrDJQ89ZSTy0x7qtgLk09UJp6hmvqzbm6rE05SzNdUz7XWPcz1W+1UBqdD9rqGaSsdL6riTfJWEolxkMmk+epoZKpzSUxJ6xNjobOenvJWPDqVWvt1XExkWHkqKoEnp/mVtEjUPL+erlrJ86VWSrkMdbmEjqtHn+5XYabPXE6PXW2E9bkHW2clbEM9cxbXVaUN1RqB0MM9TJJWCl1VyG6o1A1UkoeSqaT0/zKzAhuY6wdSgroXkrNuY6CNTib/Ta5jUtD/wCmVei3Nr89Zt5Y1oGp45rGh/frzfxDofz179rem/frgNb0qo5ionht/pX2V6p+RXf63pVc29j89Z8x1xGabB9yut021qhpum/crrdK02oNCsljVlNNrbh02rkNjWfMKQ/QdN+RK9I0SD94n+5XK6Ja/crs9Nj+5Whgb1nV9JKoWtaUMdWQPjqZ6fDHT3jqwMS5+9RU1zH89FQBw0MlXPPrKSSmTX1WWaT31U3vqynvqpzX1RzAbE11WJfyUz7dWbqV9QBD5lVrm6rNudSrKudVqDTU2Jr6qf2usSbVaZDff6VQZnT2cldVpcdclpUn2qu20qOgDpNNgrpLCOsTTa6HT+lcsiDVs460kjqhb1pQ1BY/y6PLqZI6WucCPy6PLqSnVrqAzYaNhp9FGoDNhpadRRqAzYaf5dP8uijUBlPo8un0agMo8un0UagM8umeXU1FGoEPl1C8dWZKZ5dGoFN46rTR1ffrVaaOrAx7mOsS8jreuY6wb+gDBuY6zZo/+ev/AI/VzWNSitd6MvyIm+Xf8leIeLfFWp+INSdLOVrKwd9iQu+yZv8AgfzpW3KPmPRdS8f2nh94bKLTJdUd/nd4Yt+xKx7D472kmqwvbafFZW2/ZK82zzk/4A9eXeJ7G9sYXu9V8QXHh6wf5PJ0e63zS/8AA9+yvNNV+JvheCzfSrZLq1tk+eK5v3SaaWZ/79aahI+zP+FqeF9V1VLdrez+0zRfImxNlx/uP/G9CeHNP1V7a7gu9ls3z7P7lfn7qXxCuPB1/bXtiksF5b3CXMTonzyv/Gj/AN+u28PfFTxhPptzqU+n3kCPvffseGF0qzM+t/E+laVa3/8AxKpfPh2fOm/e6PXNzQV86/AT46XEnjCbStcl/wBG1D7j7/8AvivqJ7V4/kb7n30/3KDqic28NUJo63ry1rKmjoIkUPLq5bSfJULyVTmuqUiOYvvJVaaiznq48dYnSYjXVX7O+qheQ0+2krck6e2kq4lZVnJWrbSUC5S5DBWrDBVa2rVhq4nLKJZs460obqqCU6t9THU3LbUq1YdSrj0nqyl1WZZ21tfVpQ3VcZbalWrbX1AHVQ3VWUnrBtrqr8M9QWaTyfJVN6PMoo5gGeTVC8grUqjcUEHH6rBXGaxa/fr0LUo64/W4/v1BcTy7XrGub/s3567bWI/nrNhsfnSg31IdN02uksLWmWdrV9I6zkaFyGCrKQUy2kq5DJ86VmUaWmwfcrpLOOsSw+5XQ2EdaRkY6mrZ1qw1lQ1chnrczNVI6meP5Kp209XPMrSJBlXH36KfeSfvKKsg8lmnrHvL6mXl1WJNdVgbF/7VTJp6oedRNPUGmo+a+rHv9Spl5dVzGparVmZNf6tWPc31ZU2pfarmmeZUGmpNc31Tabff6TWbNHVnSoPstBmel6DJ/qa7zTZ6830Gf/U13OlT0AdtYTV0NnPXH2EldJYSVyyA6ezkrVhrBs5K2IZKx1AvpT/LpiSVNHRqAeXRRHT6NQGUU+nUagRUeXUtFGpA2nUU+jUsZRT6KNQG7KNlT80c0agRU3ZU/NHNGoEDx0ypaZRqBXeOq00dX3rE8T65aaBpU13PLs2fwf33qyDE8Va5F4f0e/1O5l2Q26fOleOeJ/ixcalpW/RXt7XyXRN83yO+/wDjry79pP47vpXhh9HsbjZeanL8ib99eG6J48u/iFbPp99u06G32JcXNsiI77K6YxA9+1jxdoXiq8hla4XTtYvleGV7xkfYif7leReM/ih9lmudM0q4vIJrdEtkRIk2S7P+W3z/ACPWJrfgvTY9NtrjSvtGqTW7o8SPcbN6f/F1t+HvCuieJkSXUNM+y6Vbt5Lw/aH+R/8Agfz/APffyVvykHlF/Y+KJ3/tXULfz0/juby43v8A8ASubs/Ad3441V4tl07w/wCth3fJ/wB8V9FaxPF4R0Sz0yLUIrq/t/kR5vnTY7/x1x/xC8VaV8L/AAw9xF9nfxJdu/yQ/wACf36C+Y4/UvD+meB4baW+ezd9+/Y8r3N5E/8AuI+xK2/EnxQ0efw9YaeusWv2bZ+9tpt7zb/9v+OvmnW/Hmq6/fzXc91L8/8At/8AslZtravOif3Hf53/AI6sg94tvip4UtXRLXTLV5oX/wBdZu6b6+w/gh8evBXiPwxc/wBp27Wvk7Ed3vUmeJ/+Afc/4HX5rWGl/avJ/v8A8FeqeG5L6fw9N9psrxPD0MqQ3FzbWqJDFK/3POf79RKIc5+lniTw/FBo9nqVnqFvqOm3Cb4nhffs/wB+vPb+mfB/4hRa58LrPRLa0b7Np8XkvsR9n/fdTXlQbGJcyVQmkrSmgqm8dAFmwrS8ys22qz5lRqdUSGaofLq9SvHRqSWbOtKGs2zq+klZyNoxNW2nrbtpK5iGSr8M9XGRhVidCk9XPM+SuehvquQ3VdfMcvKaVQvPUP2iqzz0g5TVhuq0ra+rkvt1XLbUqAO8sLqt62uq4awvq3rO+qAOnhnqyk1YMN9VyG6qANXzKpzSUz7RVOaegz5SnqVcTrX8ddhfz/frjNYkoNInC6r9+q9t99KmvP8AXPTIY6jU6zbs/uCrNVU/1KVahko1AelWbaT50/36Z5dPh/grIo6GzrqtK+5XH2EldDYTUyJG88lVnuqpzXVVnmrcjU6Gzuq0vtXyVyttPVl775KuJmXLy6/eUVz1zqXz0VZB5dcyVT8mrMMdX4dNqCzB2GmP1rpH0eqz6VRyj5jidSgrhtek+y16vqVpXB+IdNoEcTDV+GmNa1ftrWg01GeTU1tDWlDY0/yagzLmmz12elXVcHDJXSaVPQQekabPXVWElcNo89dbYyVhIDrbOSti1rnrOStu2krEDVSrKVQhkq5DUagTR0+mU+jUsKdTaEo1IHUUUUalhT6ZT6NQCilTpUnNGpAc0c0c0c0alhzRzRzRzRqQRUVJ5dLzRqBVv7q30rTZru5/cQ2/zu/9yvgn4u/tBXHjzW5pYrv7LYQ/6qzR/wCD/b/36+qP2pfEcvhX4CeLbqz/AOPl7fyU/wCB1+Uf9uJJf20t5LL9mt333Gz+P/YrppRA7y/j/wCEj1W8vW+R9nkxb62Psun/AAr02GXfFql+6IiI/wB9P+AV5jc/EKKCaaaKX5E+eKH+O4m/grp/hpBFY6q+t+JdQ8+5uE+0yo+93RP/AGSuoD3jwTpWleHLZ9Y1C9s9BtoU+03X2lP9U7pXAQ+LvBXw90S//wCEe1C41T7Q73NxNfy73ld/n37P4P8Acr5++P3xbbxFfvZaf/oumu+/yd7/AD/7f+3XkVnqr2v/AC1rSJB7GnxmtJHv71opbq/u3+/N/Aif3ErzrxP4qu/F159onl3u/wAmz+4lY6See83+3Vyxj+T/AG6QEKWNX7aSK1/1svz/ANxP4Km8z/Rv9VF/3w9QvP8AZU/e/wCp/wDQKBl+31L50/e/uf7mz7/+5Xpfwl+M3iD4X63NqenpYapbTJ5OoaVrEXnW17D/AHJkevMfDem694oKQ+H7S91f/littY2j3H/oFfQPg/8AYK+Mfj+GG41W3s/C9t/1En3uif7n8FYSr0ofHI2pYerP4InqPxC/bgfx9pXh6y8PeF4PCPhjTH33Gj6aqfNKn9zZs+T/AGK9R8E+NNP+JWlfbbH5LlP+PiF02OlcZ4X/AOCY8V9sS++Kss94if6m209NiP8A9916hof7EOq/AG4ttc0jxldeJNHfcupWdzaojr/cdHSsY4qlW+A2lQlR+Mo3NrWVcwV2Fza1QubH93XVymBySdKvw1c/smj7L5HyVjqdUZFanVaSCpvslWBDb1fhgo02xrpLbSqz5TSJjpa0/wAmt5NNpk1jU8oSMFPv1cSerL6bTP7NlrYxBJ6s+X8lTQ6bVxLWtjnMR4KfDHWlNa1T8mgDVs5K27OeuetpK27OoA3raeriT1jwz1Z8+ggv/aqhe6qhNPVCa+qAL95dVx+sT/fq/ealXMatP570pG8ImbcyVCk/z1M9ULqsDpNVLr5KuWE33K5tJq2LCT5K11MjpIZ/kqSsb7VU32ujUDobe68j5a1ba+rj/t1H9qUamep2E2pUxL6uS/tinpfVYanYf2lU3275K4xL6rKalVhqaV5dfvKKymf7R81FWZkNhptdPZ6VU2m6bXQw2tQBiPptYmpWtdtNa1g6la0EHnt/BXMalptd/qVjXPX8FBZ51eaVUMMH2Wuqv4awZqDSI3mkepoY6e8dQaGfW5pUlZX2etjR7WgzOw0ueuw02euP01K6qwjrORgdVZz1sW09c9Z1sW0lYyLN62kq/DJWbZ1fhrHUC4lTVClTVkAUUU6tdQCiiijUAp9FL5dGoCVLzSeXS80agHNHNJ5dSUakDOaOaOad5dGoDeaiqxTOaNQPGP2w44p/2ftetJfv3CJCnyb/AJ6/JfxP4V1CO/8A7Pa0lg2RIn75/kr9Vv2z9SfR/hEl2sux0vYUdK/MTxh4m0++1Ka4+yRQWdun7p3f53f/AG32V2YcDm00q0022f8AdfapkfYkzv8AJTPE/iOKx2Iv7izuNmxEfej1w2q6rLdbIokl8lN7p/8AF1mt5t18/wC9/uf7ldQFnUvKvppppfv1WS1/560eZ5H3f9dRD/01rQgmhg/7YVN5/wBks3laWptH0e98R6qmmaRE2o3j/cRP4K+xvgV+ybF4c+zaxr1pFrd/99EuU/0O0/30/jrkxGIhR+I9DC4WriPhPFvgV+zD4z+O1+lxbJ/YPh7+PVbyLej/AO4n36+4fhf+xX8IPh7sE+nt8RvEyfPv1Jv3K/7kO/YldnY2mj6BDCmoW8upv/BC++G2T/chSvS/Cvia3ksPKttJn0uH+5bW+zdXzNfGVaux9PTwFKj/AHjR0ex13S7WK007RNE8PWyfdhhl+7/wBErYXS11L5dVf7a6fwbHSH/7OuN8T+JtP8Polwtvsmf+OZ3eb/viofDfibXfEHnbXigtv771xG6gelaTuR/Ki8pE/gS22JXN/Ej9oHR/hzZ7FhuNbv2+RrO2i/77+evkz9rS68W+B7a2Sz8QXSJdv86JXDfsweAPM8T2fjP4hahK+mo+zTdNvJXT7Q7/AMdezhaX2zyMZ8XJE+k7O+svGlnDrumW7Wtnffvkhf76VWvNNr0K28KxaVC9lY26wWcP+qRPkREqG58P19LSjzwPnpe5M83+w1TudNr0V/D9U5tHrOUDSMjz1LGrkNrXSTaPT7bR6jlNitpum1vQ2NWbOxq+kFEoklBLGoXsa3ktamSxqCjnk0qpk0euth02rKabWxEjiZtNqt9nrrbyxrEubGgjUx3gqs+m1q+RVyG1qC+UwUsauQ1pTQfLVB46sjlDz6sw3VZU0lMSSokHKas09Zt/P9+npJTLmP5HoMzm7y+rNmn+erOsR/PVBOtYSOqJMlVryOrkNQ3MdZnVymJD/rpK2LOf5KreRULySwPW8Tmkarz1C99VB7qs28uqZBsPqtU5tYrmLm+rNe+l30Gep3kOsfPWrbarXmMOpVsWeufJQZneJqXz1Z+3eX89cNDrnz1NNrlWaanYf25RXm95rH7yirMz6usLWtiGCobaOr6R1iBTmgrHv4K6R46x7+OjnHynGalBXK38NdtfwVz1/DQXE891jtXNzSV2GvQVytza0pSL5RkMlTUW0FatnY1iWU4bWtjTYKsw6bWxYWNdRjqWdNta6ezhrNs4K27OOgwL9nHWxbR1Ws4K2IY6wkESa3rShqmlXIa5ZFlxKmSqyVcSp1ASpE6UlS81kBFUvNHNPoAZzT6KK11AKfRRRqAUUUUagJsNLRRRqBG/Wlp9FGoHlv7S3gOX4gfBnXtMs08+5+z+dF+92b3T+CvxJ8TyXf2+a08r/Uvs8nfv2f7Ff0FQx7/kb7jV+I37Ruh6V4R+MHjm3g+z/JqUzon++9dOHkQeLTW//AP9/wDgrNmuvMR4qfqV15//ADy8n/YqsldpA+H/AFddV4J8Aah481JLexi2Q/x3P8CV0Pgz4LXeqPDcan/osL/Ps/jevp/4deB/7HsP3EUUNmnyVjVq8kT0cLhfbTLnwj8B6J8ObOFLO3ie5/5azP8AfevVPFXx60L4SaP9r1N0url0+S2h+/XmPiS7t7XTX8iX99/BXl3gz4M6h8ZvFV5rHiOVk0q3fYif7FeJ7ONaXPM+klKVGPJRidV4h/4KB67qqTReHPD/APZyf8/nlec//oFeXX/7QnxD8XXnm3N3qzwv/cldE/74RK+gfElj4H+HOj/NaW8EMKbNmz53rxzVf2ltMsd8Wn+HJXh3/f37EdK6qXsvswOKpSq/8vapsfD3x/rvh/xDbar9rv7pG+d4bl9+z/vuvszTfixF4g8MfbbH5Ll0/epXyR4M+Omn65D+/wBE2f7HyPXv3gbVdP1XTUS1+RH/ANj7lYYiMP5T0MHS5ftln4neILKfwZo+sa1afbbnzf8AQrP+OWb+CvK/hr8GfGvxQ+J1hd6r4gbTvEMN1vl0e509/s1pb/3Em3/fr3X4l/C/UpNW8N+KNPt5b3TbG32fZvs+9In/AL9dP4A8Sa3qviqF57fZN9z/AElNnyf8ASsYV+SJjWpc8/cPctU8OPpVtbOrefDsRHf/AG6ynsa7nSbqXUobm3ufuS1gzWPkPMn9yvocBiOePIfL4qlOEzm/7OqtNpVdP9lqGa1rtkYROJudHoh0quqeCmJY1jqb6mJ/ZVPSxrpPsPyVD9iqJBzGUlrVy2sauJa1ctrWsw5hkNjVn7JV+GCn+RVhqc3eWNYOoWNdtNBWJqUFRIuByTwU/wAmtKaCmeXURN5GVNH8lY9xXQ3MfyPWDeR1sZmPeUyGSi/kplt2rCREol9JKJpPkqFJKe33K0iY8pzGt/fNUIa0tYkrKSOiRcS4lMuu1Phj+SmTR/I9csj04SIqq3MdTJHT3oiEomO9YOpSffrob+qH9lef89aHNI4+5qs9dbeaPWPNo9WcsjBeoXvvI+StibSqxHsf9JoAv219TJr6prbTasvpVbxMzK8+itCXSpc0VYH3Bb1pQx1Qhq/DJXnHQDx1lXkdbE1Ztz3oK5TmL+GuY1WOuz1DrXH6tVykOMTj9Sgrnrmx/wBJrqryOqb2NefKqdnKc9bWNdJptjRbWNb1hBVwqmNWIyGxrStrGrltBWlDa16EZHFIoQ2tbdna0xLWtKzjrQzLNtBWrDBTLaOtJI6zkBCkFWUjpaROtcUjQmSrKVWSSrKVOoak/NHNHNHNZGY+n0yn0AMp9FFABTkptOoAKKKKACm06itdQG0UUUagFfnz+1V+xTF8Q/2hE12XUE0HwfqFv9p1DUki3zfaPuOiJX6DV4N+2BqsuleA9Nu1/wBSlx8/+xWc5ShHmgejgaEK1eNKZ8B/Fz9hvw/oejve/D7xBf6jc2//AC56rsfzf++PuV4t4G+HNxA6S6gkqXML7Hhf+B6+1fB+pXd1oNzcfukSb50d6wbzwzoni7Sr94NqX/3Hmtv79Z4fFVY/GfQ4zKaX/Lo8lsIJbqaGK2+dN3+ur6E0fTf+JVbJF9x4q8Q0SP8A4Rn7TFL8iQv5Mrv/AH/9ivafCupRf2PZ+bL8+z5K0xhxYH4+Qx7/AMI2nyJLb+f89Ta9PfeH9E+z2MXkW2z59iV1U0nzokX8ddDcx2mpWH9ny/wffryPb8h7fsj5L/4RnU/iV4ns4rmL7VYW775YXuER2r2/4i/C/QfHfh7TbSDR5fD1/aReTvtrhPJdP7j12em/CHwvqU3+k2UV1N/z2+5s/wC+K622/Zv8L6lDC/m3if7D3Tun/odbRx0oGEsDGfvzPm/wx+zTp8GtvLBKzvN/BC77Er1Twl4O/wCEO8my837j/wAde96P8NtK8I2DpZxb32fff56+cvEnxDTTfEl5pkVvLe37v/qYU3ulYfWJ1pHVSw8IH2R8N9QtLjS4YvNWaJl2bK5fxD41uvBviJ9N1S12b/niuQvySr/fry34V+P72CaGKW3uLX/rsj17deax4a8caellr1rBOn8O/wD5ZP8A7D1MY+7yHPVoyp1faw94n8K+O4b2au21RPM8m4i+5L9+vDbDwrd+GdeuUg/f2yP+6/3P9+vZtHuJZ9F3S/wNXoYCrKjV5DzMzpRnS9rAY8dULmOtV6pzR19YfKFDy6fDHTJqfDJXOWXEgpk0FWYZKe9AFBIKuQx0ynx1AFxI6f5dMSSnvJVgU5qx7ytWaSsq5kqJG8TEuY6iq3c1lTfu/nqDYLz7r1yWqyeRW9ealXGa5qsW6gcYlC8uvnqa2k/d1mp+/metK2hpRM5EySVDNdVM8FUJo60MdTK1Kf56hs/4KmuLH56mtrGoNCZI6hmjq+kFQzR1BUZGa8lQzSfI9F/H89U/O8z5KwOrnHpa/aK1bbTfkp+mwVsQwVcTllIxJtKrNudKrs/s9U5rGtzHU4a80rzPkrNfw5Xov9j099HqzM83/sryKetj8ldtNpvl1QmtaDTU5OWx5oro202igD6NS6qyk9cxDfVchvq4pSO2MDe8+obmes37VUNzdVhzHV7Ip6rdVyWpSVt3k9Y80FctWqbww5gvT0jq+9rVZ4K5eYuUQSOr9rVaGrkMdaUpHLKJvWEdbCQVm6TW2nWvXpHlyiM8un29MenwyV1Eam3ZyVc8+sdJ6mW6oMzV8yjzKoJPT/OrlkBpQyVfhrHtpK0oZKx1NNS7zTk60xKkrIzCin0mw0ALRTkooAKKf5dHl0AMop/l0VrqAyin+XRRqAym06h6NQIq5H4teA7f4lfD3VdHk/11xF+6f/prXY05LWX/AJ5N/wB8UuU0hP2c+c/LvWLXW4/CU2n2MUv9paM7213Z/wAdcN8NPFz33xF03SmRoHu5djo/ybK+0v2hPhClj45TxXpUrWSXfyXE1t/yyf8A268o8beHNK1LRIbe+8qe/h/fRXiIiOjp/t15c5ex9w++o4j6xSjI8f8A2h/Dl34cv7DUIPNe2uJdlxs/v1q/CXxBd3dnc293E37l/kd69Cm/4qrwe8TS/vk/jf565K20eLTX+bck2z/crqpVeePIeTOHJV54HZ6PqvzTeb8j/wAFQvrEX2lPKu5dm/5/499cx9ui3oi/uJv76Vt6fa2U9skrXeyZ3/2HrllA7Y1TufCviCK6vHSC7l2f+Ob69m8MX3+h18/aPPcWM32e2iiT+4/369L0SeWSGGLzfnriqxO2lI9gS+/0bZ/fr5j8T6bd/Cv4wal4tvtKuJ9EvkTZqSJvSJ0/v17Zp91LaulQ+Lfi9p+laVNb/uvtmz7lRSjLnLnOMD5g8bf8FEPCiXL2WleH9U1fyX2PNZxIif8Aj9bHwu/aMl+KGq21uuj6ppFnNL/rrlERF/2KL/wzb/EK/mvbbSrC1mf7k0KIj76v2eh+DPDkltp/iXxLb6Xco6Pss9j73/269f8Ad/ynke0r1Ze4fV1z480KSFNPl81LxERPkTfsrsPAc/maa6eb56fwV4t4X8TeH/Fqf8SPw/rN081vsi1Ka1fyZdn/AE22bK7P4UeI9QutNmivk8i8tLjY/wAnyVjy+/znFV5/ZShM9Omj+z/635KoXldlfaWmqwxSr8j7fv1zer+Hbq1h82La/wD1xr6qEvcPmjlrmShJ6Zqsd3awo89pOif33R9lUPtdOQHQwz097qsFLqnvfVmBsfaKmSesGG6qzDdUcwG8k9Me6rK+11C91Uc4Gk91WVcT0efVO5koN4kNzPWJeT1fmkrKv5KBnK63q32WuGub6W6ua7DWLXzPkrHh0P50oOyMvcGaVHXVWNjTNK0Oukt4fs/yVcTiqyMp7GqDWPz10/kUxrWrMDm/7LofSvL+euqh02mTWtQPmOSe1qtNBW9fwVg3MlQbRMHVIPv1mww/Olb15J5nyVT+y1hKJfMaWmx1sJBVPSofkrVSOriY6jEjqzDBUdXbOOtA1BLGoX02uhto6ZcwfI9BmcNqVrWO8Hz11upQ/frHeCg01KEVrRW9bWvyUUGZNbX1b1nNXJWcddDZ150j24mx5lQzSUJUL1xS5z1KUSnNVN460vIpn2WuWUTqKDwVQuYK6T7LVO5saIxMKhgpHU0MdWfstPSCt4RPPlI2NKkrbSSues461Ukr1qR5dWJc8ymefVB56Y91XWcupq/a6FuqwXvqZ9uoIkdUl9VmGeuYtrqtuzkrCQjobWtKGsS2krYtpK5tTTUvp0qZOtVkqynWjUzHpU1Mp8dGoBRT6KNQCiinUagNop1KkdGoDKKprrGnyakmlQanbvf/APPn9oTen/AK6N9OitbOXd/rf79VyzAxZvKg/wBbLs/6Y/xv/wAAq9Z6fDcf6zd/ubq8Z8QfFy30W8vLcRR2t5D8j7/nf/vuvKPCP7U80nxQ1XTtMgg1qwt7fffztcbNj/3E21ze0989mpl/LQ9tI+0HktbX/VxLXlHxa8cala272Vj+4R0f54fv1j+D/ipqHiaze71qyi0H/SE+zpbO7+bD/tv/APEVpeIb7T9cuZk82J//AB967JVYnjH5+/F2x8QWuqzanY6rdJc/xQpcPs/4Glc94e/ae0T7SmmeOLf+y7lPk3v/AKmWvqX4ofDXz3+0RfuN/wDB/A9fFXxy+F/kXk3mxf5/2K4vcrfEephcRPD/AAntNj8RvC/i2/ubTw1qFneo8X37ZkfY/wDt1c1KDz4fNWX54U2PD/t18SfC7xBL8NfH8Nu3/HhffuXf+5X2BpusefCiebv+ff8A79R7D2J6kcV9YC5k8toZZfKg2fxolEMGz975q1Zv/Nj/ANVFFsT5/wCD56m0Hyp/uxf/AGdEjSJ0+iyeR8jf6l3/AL/z16p4fki+y/utv+/XmkMdlsfd/rtn8HyV0OjyRWtsieb5Gx/nrOVI6ozPUbO+i8l3X/XJXl3j7w+ni6HZP5Vl+9/77/4HV+58QW9jbfvbuKe2++/z/PWDZ+Ll1y/d/NiS2/g+Tf8AJWUaXIFSfP7hz2t+C5dN0dGbxBLBpqf8udna+T9o/wCB0zwNrGj/ANpJbt4a8OJZv8m+bT0d/wDgbvvpnxX+IX2Gz+zxSr8n39leFaP4j8ceMbmZND0//Rv+fmZH2f8AjldNPmL9vGj8B95+HvHF1ptjNEuq2SWCN5MVtYbERP8AgFQzeKorHxBNEsvz3ex/vbPnr4t03WNb+Ht49lr13Lv/AOPn77/P/uV6L8IvGmq+LvG2lSru+wJcI77037ESu6GHlWnGx81j8fCEZTn7p+o2nt/odv8A9ckqziuP0vx3ZXxRdrf+yV08NxFMm9W+9XrSpTpfEfNUMbh8R/CmF5YpqNnLbzfclrzXXvhndWO+XSn+0p/zxkrrvE3xC8O+DLOa51nVrXTYIV+d5n27a+Tvih/wUn8M6bNc6T8O9HvPF2r/AHEuNmy2Rv73996jlmdcasT028kvdL/dX1vcWr/9Nkqn/atfKdj/AMFFvi1AHtvEXhXwnfu/3Ib6VLb/ANrVseGv2vNT8W3if8JD4K8G6Rbb/wDXaJ4k2Tf98OjpRyl8x9Ow6lVxL6vPdE8ZaP4g2f2fqHnu6b/s0z/On/sj1vQ337uol7hcZc51SX1PS6rmEvqv211UGmpveZ71DNVP7XUySUFlaas25jrbeCqE1rVkanN3NjVyw0qtWG1+dK27PTauMQ5jKh02h7Wun+w/JVOaxoMzESCnpBV94aEhp8wEPkVWmjrV2VQvKzkByusdq4+aT989dVrn3q4+5/4+XrORpEJPuir+m2v3EqhDW9psdREJFlIPIpKkmkqHzK3Mx6Vfs6z6tQyUAdJZ/cp833HqhYT/AHKuXMnyPQBz2pfeqgkFX7yT56fbR1BpqFta/JRWlFHRQBysM9atvPWV/ZUtWYbWWiVI7YVTbSeriSRVjwx1YrD2R6kKpoPJFR5lUHqF5KwlSNOcvvPUL3VYk11RDPWPsjOUzV8unpBTLOtJI6uNI4pVSt5dPSSmTSVTmuq6oxOWUh9zdVmzXVQ3N1Wbc3VbmZZfUqZ9qrBvLqobDUf9JoMZHf6bPXSWclcro8ldPYVhIDes5K27btWVZx1qw1zagX4auQ1Thq/DHWRmTR0VT1vxHp/hm283ULtbWFP7715j4n/aa8KaP+6s0l1Gb/vhK6OWUwlKJ6vNdRQfPcyrap/tvsqyn/TL7lfm/wDHr9ojUPiF4q8qXzbHTYYtkUNs7pW9Z/tNaxH4YsLe21i4+xpFsRN/3HT/AG629gY+1Pvy5urS1/4+7uKD/fdErEuPiV4StUm83xHpsGz7/wDpCV+emsfHC91L/j8uLif/AH3d6wZvixLdfe/1P9yr+rh7U/Reb40+Ao7Ca4g8S6bP9n+/DDcfPXg6ft1WUepa9bt4fuJLO0/cpNC/zyu/9z+/Xxg/iqKO/d4Pkd/4P4K9F/Yt8OXvjH4lzanZpcXv9mXH2yW2TZ8/+x89aeyjCIe9M+2f2U/hXe+HdDuvFviNJk17W3e4ihvP+Pi1t3feiP8A7de46je4rz6z+LM+l3CW/ifR5tB859sUznKf8C21yP7S3xai8I+AHezmV7m+T/R/Jf8A8fSiMonTKnKJ8Q/tz/FiL4m/FdPCXhO9lsrPSd8Or6lbfI7v/wA8UdP4P79dJ+zx4R8OeA/D33/PuZvvu7/PLXhXg+xRLy/1afzXvLiXe/8AwOvQrPxVcaa8MUX7/wD2/wC5WFX3zXnnych9PyePEjmvIlvZYLnZ8vnfwf7lXLPx/ZaHbP5+q273k3yb9nyPXzY/j/zrN/tP+uotvHkt1+5aJXhf7/8AsV50qUhRPq688QWl9bQyy/6V8ifOleIftCaHpM9n5sH39nz/AMeyuYfxpe2qIljeypC6fP8Ax76yvEnir+1dKeJfkR/n37/n31EaUiz4/wDiR4ff7S6L99PnSvVPgh4+TxBo/wBil+S8t/3Mv9/fXJeP4/8ATP79edeG/EFx4D8ZW1xbfJDcPsevU5eeAUqvJLmPtWG++y2fm/vfOrHbUvLuftazfuZvnrB0rWJb75Ly7+R03/e/9Aojg8/Y7J8iPvR/9iuKMT2+fnPVLDxVF9mT7TL/ANcn/v0y51K7jS22/u9/8D/x151NdXdrCjyxf6M/3Erbs55bqaGJpfPdE3/vt+xEq4xDmNXWNcu/s3zfuIf77151/wAJ/d6bqTyt8lts2J9xPkq58QtY8u8htLO7l2In9+vPZtN/tK82fK8KPv8An+/v/wB+uqNI4pVTeufEaeMfEkNvfebPvfzn2fwJXuXhW6fTXT7DabIU2fP8mxEr5m0eT+x9b8qXykd3+RP43rubnWNQmSGJbj7Knm/wfwVhVocxtSq/bPV/jN4Z0/xBbeG7iC733KS7JXfYnyf79d/8GdK0+xtrxLaL/j7uP4P4ET/br5m1jx/aaxeW2n232j/R9kO9/n82X/cr6f8AhLs8OeEobi5TzJoUr6XJMP8AveY/OuKsV+65IH0PZ+KtP0PTd0v31T5Id/3q8q8eftDXXhHT5tYvNQbS7BV2RQw/8tf9hP8Abry/xn40Se/vL25uN6Q/PLN/B/uJXyL8TPiVe/ErxD5Sy7LZH/0dP4ET+/X2+Po0cvoe2rfHL7J8Vk2BrYir/dOq+KPxm8QfGa/uZby7+y6Oj/JC8r7E/wDi3rB8K6bLPbOln5sFhN8kr7f30v8A9hXH2F1/aVz9ntn/ANDh+/8A7b13ljdeRst/3u90+REr4GpUlWlzyP0ylSjRjyROz8N+FfD+jzb7zRLV/wDr8RH313Nt4R8CeILX5vCmkz238f7pErx/+0vn8qK7V5k/gT989F/JpsaJL4j1i4g3/wDLGa43zf8AfCVjqUeuv4V+HWjuj2PiCLwvfw/c/s3UtmyvSPhp8d9CnuX8P654t0u6vE/497x/3Ly/7/8ABvr5m0SDwpdTf6N4fl8n/n8udiJXYJ8OfCXi62+yXKabdO/8dn8k0X/fFZjjLkPs/wCSRIXV1dH+5sfej1pWdeFfstWPiPw5Z+IfDmtXd1e6bp9wn9m3lz8++F/4K9+tqjlO2MueI9K1bamW0FXIYKsASpngoSOpkjqDTUIdNrVs7Gn2cFasMFacxEim9rVCa1rofIqnNBSEc3NBUKQVtzWtMSxqDTUypo6x9Q6V2D2PyVzet6b9+rMzgNYnrkX/AOPl667WLX56xHta5ZG8SgkdatnJVOaCmJP5FEQkas09VkuvnrKudS8yiGf5q0MeU6SGSrKVlWclWZp/ker5i40jSS6pk2q/JXMXOpVQfWKOYv2R1Xn+e6VsWcdclpU/n7HrrbCSoDlNi2j+Sio45OKKCOUuvo9Q/wBj10/k0x7Wr5iIyOb/ALNqH7JW9c2tU3jqDq9qYk0FZs0db1zBWPcx1cYlfWDKeOhKsvBRDBRyk+3LlhV95KrW0dPes+Uz5yG8krHvJK1XrN1DrTLOeuZ6x7y+rSv46oWfhzVfE1z5Wn2jXX/Tb+Bf996vlMeYyrm+qG2uq9L0H4Fp/wAxrWPsv/TtZxec/wD33XT2fwd8D2v+tt9Zuv8At4RP/QKiRHPE4bRL6u50eetuz8F+DP8AVRaPqVr/AHHmd9lM8ReC9YmhhuPCs0Vi8P8Ay4TbJklT/frzpVYQ+M29lz/CaVhJWxbdq4DUtc8cQab9nn0qXTryFPkms7f9y7/8A315poP7Vl9pusTaJ4hiiS8h/vpsetY01P4JmMpcn2T3vxh8RvDXw503+0PEOsWunW39x5fnf/cSvkjxt/wUG1WS+uU0Hw55Ohq+yLVIbhJpn/2/k+5Xuv8AwuLw54m/0TxDpmm6ij/ce5t0f5P7lfIv7Wn7N/8Awj9m/wAS/hXcSwabaf8AIS0RP+Xf/bT/AGP9is5S+ry/exLjH20fcMrxh8XpfiNbPcLqFx9sT5/nf599cHefEL/hJrObd+41K0/1sL/f+T+OvK9N8faZ4m+SX/iV6r/sfIktZusaxL9sh8//AEXUk/1Vyn3Jf9h69U4uU63xJ4mlvoYb3zfnh+/VCw8QeQj28Uv7mV/OVP8AfrmJtSm1JJpV+R9my4T/AG6wZtS+eFv7la6gerp4g/5ZebQniP8Au/65K89TUvPtv3H+uf7j19M/sx/sf678cP8Aica5ey6X4bf/AJ4p++es6koQ96ZUKUpyOG+FngHxH8cPH0Phrw4nn3lx88sz/ct0/jd3r9af2d/2ePD/AOzz4LTRNJT7VqM3z3+qTJ890/8A8T/sVifs+/s9eD/2cbG/Tw9ayvc6hs+0Xl5cedM//wBhXsP/AAkUXrXL9YgdXsJlLxv4T0/xtos2makuYZfuyIdjxf7avX5P/tP2vij4J/Febw1q+q3Gqabd2/naVNc/xp/H/wAD+5X6zrrFhrlq/wBllEzw/eUffWviv/gpN8KLTxp8PbPU4P8AkMaHvuYn/v8A99P+B0S94cZSh7p8keCf3dnsl/36v6xP/oz+V/33XAeEtf8AM0FIopf9yuh026luv3Uv7+nqbFmw/cJsrV0q6/s1P+e/9/fTLDTf3z+bF/BVnyLe1je4n/1P3KrlJJk1iWqesT/Zd6fxun8db2m+GXk3yr/x7ffRE/uUa9pst0+/yv4NlHKZ6nl1/wCAJfFWj3+ofbbW1dHTykv5fJ81P9j+/Xjnjnwxd6PfzWl4ipcps+4+/f8A7le6+NtDS1RE1DU4rJETfs/13/oFeY63a2muXMNx/fdE+/8AfrTlMz0XwfHLdaJZtL/zy2V0ltrn2H91PL8lcxps/l2CJ/AibKoalqUUH+tl/wDZ68vlPe+wetW19aXUMNv9t+//ALmxKhvJL2Oz+yLdyzw7Pvv9yvFk1b/nhLLB/uV0lh4j1uRvKa7inh3/AHHq+Uj2p1VzD5+npb3MUUDvL+6f/YrNs5Pst49vF/qU3/P/AH3q5bXzx3iJc2Xkfx7NnyPTLzUtCjR/tl7a6d8/33dErrhKZhLkOV1LTbSS5d2i/wBJR9kSJ/GlQ3mq6hP/AB+Rbfc+euh/4SPQtYjmTQUl1SaH5Hm+5D/33W3oPwh1PxxeJb33+p+/9mhr0KWDq1d4nFKrGB7H+wN8KIvEHjN/Hc8WzR7RJrbT4X+dJX+481e+/tbJ4a8H+Dba4tre30vWriX915KIif7e+u/+B3gu18D+FNL02zTyEtLJE+T5K/O7/goJ8aJvFvxBv7K0m/0a3/0C32fwIn+u/wC+697L6caNb2i+GB81mMPbe5/MeNeP/ixL4qmmstPfZo8L7P8Ar4euASSXUpEsrZ/v/wCtmqhbfuEht1q+l15CPFB9xP8Aj4mT+P8A2K8/H4yrjqvNVOrC4WOGhyQOt02ey0ezeKLbBD/Hefx7/wDYqzbT3eq20yeb/ZelJ9/++/8Atu//ALJWJpsCSOl3fOqIn3E/gSrjyf2q2xvksF+5C/8AH/v152p1mlZ3Vxdf6JpX+g2f8dz/AMtpf/iK6Tw9o9lY3PmsizTf89pkeZ6xIZ7extvtFy8UFsn/AC2+4lTP47tNKhSWC0aTf/x7+d8jy/7ifwJRqGp6pYfv03tYs/8AvpsSib4heEvDMmxfEthpd/8Axw2Cfadn++iJXlFnoet+P5nl1q9l+wf8+Fs+yFP9966fRNN+H/hxPs/9twWr/wAcNmjv/wB9ulGpkfUvwK+L2iX1/Dp8uuxXU12+xN9k9tvf+CvpCGOvhjwNo9pa38Op+FfEH22ZPn+zPcP/AOgPX2r8N/E1p440FL2DzUmh+S4tpvvxPWZ0UjsLCCtVIKrWcNbdtBQdWplPDU1tDWk9rTEtawkXEuW0daUMdVraOriUxg8dQ+XVimUC5Si8FCWtXPLoetiNSs8fyVz2sR/frbmkrB1Kf79BmcNrFrXPTWtdhfx1iXkFRI3ic3NBWPfx+XXSTR1j3kFY6l8pys0/zVcs6f8A2b++etWxsaNTSMSaz+5T5vuPVn7L5dU7isOY9ClAwb/+OsGaf5629Sk+/WO8fz0e1OqNI6Tw3dfcrtrCT5K4PRIPuV2FhJ8lEZHFXpG7FPxRVe2k+SirOXlPUfs9PeCrnl0/ZXLKqcUYmPc2tZU0FdPNHWVcx1n7WZfKc9NHWPcwV0k1ZtzHXXCrIjlMR4KhStjy6hmgrtjIzKyU9+tP2GoZqJAVnkrNuK0kglurnyoopZ5n/gSr+tarpXwr037RP5Wo63N/qk/gR/79csqvL7h1RiZSeFYrXyZda++/zpZ/cd0/vvU3iH4laf4Rtvs/yJ/AltbfIif79eXeKvihLpVtNqd9L5+pXH3Ed/k3/wByvB9S8eS6lczSyy+fM/39/wD6A9dsYnn1Zc0j6Qv/AI03d1/qpbfToU/v/wB/+4//AMXXSeGNY1W+0qbXdT1j+wfD1unz395/v/Omz/2evAfgh4ff4oeKn+0/8gfT9j3r/wDoEO//AG/7/wDc/wB+srxh8Qpf2qPjTZ+BNKu/sXw90N3e48n9zvhT+P8A77TYlePisZL2n1ej/wBvSPRw+C54+1kfTHhP4sax8TJnt/hvoTappUTbLjxVrz7Lbf8A7CJ9/wD3Er1S28L639lh+3eJ/n/j+w2SQp/49XLaJ4m0zwzo9npmkQra6VaJ5NvbJ9yuh03XJZ/3steBUqxn8X/kx7lLBzgasfgu5/5Z67f/AOxv2VmeKv2f7H4hW3k+JRZ6i/8ABcvaIlzF/uOldv4Q83Uf3sv3F+5XW16mFw9OUeecTyMRWlCXIfFevfsN+Kre5km0HxbYfZg37qG8t3V1/wCB07RPhf8AE34T6tbNq+mL4k0G4/0bUP7Kfzv3X990f56+zGuqfXp1eWtS9kcUJyhLnifhL+2Z8C1+CfxFmu7OLyfDerf6TaM6fJE+/wCeH/Yrxy21hNYtvs9z+/f/AJZP/fSv6MptPtbpPKlt4JIv4kdFbdXhvxK/YX+CfxW1WHUdb8FwxXkTcvpFxLY7v97yWSjCxlRp8k5c3KFeUa0ueEeU/DBNSlguf3Uvzp9//bSqE2pW8d5sif7n75K/drTf2A/2ftLtxCvwz0i6O3aZr7zbh/8Avp3NdDB+yT8FrTTYNPX4WeFfssX3VOmwuR/wNvmrq5zE/Jf9jD4C3Hxw+Iln5Vx/xIbH/Sb25RPkSv1/0LTbHwnp9tplnF5Ftbp8qf3/APb/AN+qdv4R8H/CXT5rDwt4f0vw1Zv/AK1NKtUt0b/visuHX/PWbz5fk/gryK9XmmfQ4PC3hznSXmsVzeteIvstt/rawdV8XRf8sq4nVdY8+uSrI96lh+QxPiB8XtS+G93D4l0pPPmtHT7RbfwXEP8AHXoXxF1jSvix8MbbW9I/f2F9F8n/AMQ9eP8AiHwr/wAJjZzJL9/7n39leV+APH+sfs+69N4X8R/8iZq1x/x+J86Wk38D/wCxXVg8R9iZ52OwXtffgfLXiHTZvA/iq/0dvkh3u8X+5V/w94j8y58r/br6W+N/wIt/HDpe6f8A8fm9HR7b5/v15L4t/Zl8S+A0hlvrffbTfcuU2bP/ALB69vlPm+bk0Ow0Se01J4U++iJ+9mh+/XTtDo8G+Jntb2zm2b0e33vXlHg/4E/GLXJv+Ke8NN9gf7mpX9xDbQv/AOP73rbvPCvxl+Gtzv1zwe11pqffv9NukuET/wBn/wDHK86WIjzcnMdX1WrOHPynrqWOn+H7D7QsUSI+z5PnSvPfFupRTv8AaPuOj/Jsq5beLk1Kwh83c8P8cLu/yVg6rfPrCPa6fFLdXP8Ac++iJXo0YzqHnHmPj+SW6h+aX5P9uvAfHmsXEmq232aLyLC3/wCPd/4/9+vePiF4L1vXIfs8HyX9v8/2b5PnT/fryiOxtNRhe3u4vnT5GR/79fV4XJ/bQ948mvjPYyM3R/ixqFjZ+VL8/wDt/wAdPm8dy6lVHUvhtdJ+90qX7V/0xaueuNJ1VG8prCfzv+uVeZisoxGHn70DspZjzx+M6xNclm/1l3/3xU3/AAlUNr/y9y/99vXJw+G9a/58J/8AvjZW1YfDW9k/e6g/kJ/c++9Y0srxFaXuwLlmNKH2gvPH+u+IP9HtL64gtk+9/pD/AHKv+G/CN34j1K2srZGvby7l2J/G9aWj+Dru61KHT7G38+aZ0SKH77u9foR+y7+yv/wr3wxN4l8Q2+zxJcfJEj7P9Eh/uV9fh8BSwMOar8R40sVPFz9w4Dw38HU8HeEtN0yKLfsuIUuH/vv9+vpDwN4Lt7W8uX8r5EihT/vun6r4Z+1aaiRRfIkru9eneDNDl8m5uPK/5aolc2KqnoR9w6rxRfJ4Z8H69qq/8ullK6f8ASvwr+J2uP4g8ePLPLvffvf/AH3+ev3E+OcP/Fo/Fn/XhNX4L6q+/XtS/wB/ZXjyrcuEn/eMeXmqwJkk8y52Rfff5K27Dyv+WXyQw/8Aj71z0Mnmf77/ACJWwlx5EKQ/wfx142p6BvJcfavvf8e38Cf33qzeaxFpqQ+bDvm/gtn/APZ6x3unsUeX+PZ8iVD5j6bbJdt+/wBSm/1SUakamlc3TyXMN3qH+m37/wDHrYfwJ/t1ctvsulf8TPWrt7rUpvuQom//AIBVCzsU0qwfUNQliguZv45k+/V+wutP02aG4lTz79/9V5ybH/4An8FGoam9pWj6t4x2JeRNBpv/ACy022/9neu503/hF/Cv+jzxW/nJ/wAsbb53rj7OTW9c+ed/sVn/AM8UrtvDGlafap8vlO//AH3RqGpsWHiC41aRE0rw1awOn3Lm5+d//HK7/wABwfEODx5oN7F4wlgtvtsX2i2dE8l4f40/74rN0e1i/wCWVdVZ+MdE0P8AdXmq2trs/gmffRqZn3tbQb9j7Pv/AD70/jrYhj+SvFvgP8bPDnjTTU0xdbs31WH5ERH/ANale2Q1mdsZc4x46gq09U3krCR1RiX4aspWaklXEkqOY35SxTfM96Z5lMeSmHKPeSqc09PeSq00lWYcpWuZKwb+Sti5krBv5K3iSY9z3rNuY61X61TmjrOQucxJoKpzWPz10Pl0fYa5S+Y5v+yav2elVtpY1ZhgpGkZHPTabXPalaV380FYmpWP36mUTthVPN7+CqHkV1Wq2Pz1iTQVxSPXpS5yzpUf3K6S3+5XN2clbFtdVtE5a5qRScUUttJ8lFdJ5h7f5lPSSoZKPMrjkcMR81Y95Wr5lZt5WZZg3MlU3kq/cx1m3MdaRArUUymPJXoQkc0h7yVQv76K1tv+uzoiJ/fd/uJU/NeT/FrxpL4feZIv9cmywtf+viVPv/8AAE/9Doq1eSBdKHPM7DxD8ZtP8I6Vqt3+6+zWn+hpNv8A+Pu7dP8AUp/sJXgL+P7vxBqU2t6rL51zN/qk/gRP9hK8f+LvjiWTxPD4XtZf+Jb4ed7NH3/8fE2/987/APoH/AKzdV8TeRps0UX7j+BP+B1lg6X/AC9n8RtjJ+97KH2Te8T+OJfE2pTPFL+5T5E/uf8AA0/23/8AQKxP3u/Yvm+d/wB9uiP/AOhp/wDF1m6bB/z1/wC+/wCP+5/wP5N/yV61+zx4ci8QfEjTUl/487F3vJU/g+T/ANA+f/0CuvFVfY0pVZfZPPw9KVarGB2Hxj1z/hnP9nK28P221PE+vb/tGzZvTf8APM/+4m9ESn/sYfBPULHwS+t3UXkXOs/vn/2IfuIleafEuSX9pD9r228LrL/xKtPl+xv/ALEMXzzf99v8n/AK/RbRYNP0TTrextQsEMKKiV8Z70aHvfFP3pH2MY81T3Phj7phaP4H+y/62uts9H8ioJtchtestRJrn2p/Krk3O2XOem6DB5Omxf8AfdWppv8AllHWfcXX2fTf3f8AuLVfz4vs/lf3/wD0CvqF7sOQ+Ol785GlDJR9urm9W1zyIf3X+wlVv7c/7YVpqHKdk96IbfPeoob6uG1jxF5EP+to03xB/ob0vfDlO8/tKs241z/Sa5J/Ef8A23rBufEH+kv/ALlEucOUyvjH4gltE+0Rfct9m9P9ivPbnxP9qtv3Uv366H4ix/arzR/+eN2j20v/AAOvK7a1lgvJrf8Aez/Z3dP7lcvsj6/LpR5Dee6/7b1ZtoP4fK+/XNvfeR/ra3vDd99qufl/4+Zvk2f3K5q/wnt8pt2eh/8AP59xPuQ/3P8Afqh4t+Fb+OLfZc28T6b/AB2exP3v+/XpFjpsUezzKs3GpRQf6uuSFPqZnm/wl8MxeDkv7LU/+PPT9iWUP3/k/uf7laviHwraa5rdtquoRbLaH/VQ796Ua35UGqvqEHzumyuD8efFCWCH7Jbfc/jr1PrlWdPkPOp5dS9r7aZ6XqXi7T7GH5pdkKVyXi34sWWm6bN5CS3TuvybK8Q1vw54z1jRH1uKyaDTX+483/LX/cSn+BrpNc02bTLyLZcp9yvbyvJY1vfrHnZjmqh+5w5zHifwP9qvEvYn3pfP5z7PuI/9ymeFZH8D62m6L5P+Wv8At16jpXh+LxFolzZRfJeQ/cq5Z+C01jTUivIv9Mt/uV+g0sLSo/DE+HnOczm/Gfge3khs/EelfOn365vxV+zToXxb0dNTsX/sjW5vniv4U+R3/jSZK9v8E6PNock2mX0WzTbj5N/9yrNn4Vfwrr1zo/8AqLPUPntf7iTf/Z11wxHIcs6XOfBPiT4A/ED4ezTf2n4fur2wT/l8sP3yP/t/J86VlJfJJbbGlXen30f+Cv1K8JzS6zGkr/JNbv5Mqf3XSr83gPwf4mvNuueHdJvrlPuzTWqb/wDvuvWjnXsfjhzHk1cujL4JH5TQ2MuqulvZxS3ty/3IYUd3/wC+K9U8B/sc/E3x9cws2hf2Dpv/AD+arsi/8c++9fqN4b8B6Jodsi6Xptjp6f8ATtEiV0Udp5FeNiuJJ7UYWLpZT/PI+evgn+yb4Y+Btmkyoup+I5k/e6rMmzb/ALCf3K9S1Xwr9qsEii+TfXW3MdMevlpYytWlzzPZjShD3IHEx+A7X7B5Xm/O9dPpVjFYxzRRRfx1NDJ++T/prvp8P7x7mplOU/iLM3x5pv8AbHg/WLJfv3FrLD/32lfz8eMNNl0rxnrGny/663uHSv6H0/eJ5VfiN+3D8NZfh7+0Vre1NlhqD/aYv+B0vipSgZfbieIQ/fStKGdv+B/wVlWcf756vpJ8nyvsrzNTtLlts+0un/LFPnlf+9Vm2/065+1/6i2T5Inf+B/9j+/Wak/+jJ8n7n+BP+er1saP4flk/wBLvv8AciT/AGKNSNR9tB9qud9tF9quU+R7y5+5F/uJXZ6D4Z+w/Ns33L/fd/neqdnfWlj+6s4vP2/I/wDcT/gdX0ku7r/W/u4f7ifx0ahqb1nHb+dsb/Spk/8AHK1f+Ejex/0S2ia9vH/5Yp8iJ/vvWD5lvpVnvlla1hf+599/9yiw/wCJr8kUS6dZp/An35f9+jUNTbhnuNVdEudQl1F/+fO2/c20X/xddh4e0DU4LxJotQTTv9i2t4v/AEN6x9EtYoE2RV09nJ9lo1Mjv08AaZrn2a7n/cX8Lo6X9smx0/74r9AtEvor7QbCWCZp4XiT98/8f+/X56eG9c8jYktfW/7Pfir+1fDFzpkv+u099if7j1EjelL3j115KrPTPOpjyVySPYplmGSrKSVlJJVlJK5ec6uU0koqFJKPMreJhIH61TmkqaaSqE1dRyla5krEvJPnrSmkrNuasxlIrN9ys24+9V+aSqfmfPTkRzD4Y6vw2tQ21aVt2rAOYZ9lqH7LWkkdHl1nIuMjKeOqE0Fbd1BWbNHWJ1QkcZr1r9+uSvIa9C1WOuD1L/j5euWqe1h5mU8nkVfs7qs25kpltP8AOlFIK8js7Sf93RVCxk/d0V2HmH0DvoSSqaT0/wA+ublOIuPJWbcyUya6qs89RylFO5kqhNVm5kqvzVxiRzmfdVC/WrN12qt5ddsRjIY6+Wvjh4gij+JCW8v/AB56Slxrdx/f+TZs/wDQEr60sIK+DP2t/tfhzxn4/uP3sE19FYwxP/0xd/n/APQK5q8eeJ0Yb3JHzrbaxLrHiF725/113K8z/wC+7766e/1L9zZ/7/8Af2V5pZ332Xya6qafz7b91XrQjyQPJnLnmdImuf8ALL/P8Cf52V9Cfsf6r9o1vxVcf3LeHZ/32/8A8RXyX9q/9A+T/vj/AOwr2/8AZO8TfYfFuq2X/P3b/J/wB/8A4h68nNYylg5HrZPy/W485pfsW6x9u+PHi3Vbn9/MiXDp/wADmevuS58VV+d37P2o/wDCB/tXeJNEl+RLiW4hT/b/AOWyf+OV9ww6XrHiOzmvdKspbq2i2eb5L/Ov/AK8atS5+Sf909yjPk54S/mNu58Tf9NaZD4m/fQ/vfubK4C/ku4LnyrmJrWb+46Oj1sfDF4r7x/pVvc/vk3b3/4B8+ysVSOmcvdPpzVfE1ppaWD3PmzXNx88Vn/c/wBt/wC5VObxHLP50teIeHvH8vi7VblpZfPvEld3/wCuL/8AxHyV3MN9/o1e9CJ8xOHJM0tY1yW6f/cpl5qtcx5/n3P/AI//AOP1cvP+Pab/AHK3jEzH6xrHzwxRf89Uq54e1X9zc/79cfeTy70/2X3pW34b+/cxf3/nSr5QNK/1XyHh/wBiqFzff6T/AOOVNc2Mv2mmXOmyx23m/wDA6OUCh4ktf7Y8H3kXmy+db7Jov+AV5K/iD/lrF/Gmz5/469ps7WX7kv8AHXhvirwrLpXiq8T/AJdpv31un8Cb/wCCuKvE9fAT94hT/iZaqkXm/erodK1j+w7+aX/b2Vgw2ssEkNTXmh30/neVF+5rlifSxrHZw+P/APSfN82q03jSW6ua89uoPsv+t/cf9dnrY03wP418XQw/2Ho8v2N/uXj/ACQv/t766Pq8/wCQwljYQ+KZq698SotN0q52/wCu+4lU/AHw5vfGk39san8mm/wJ/HL/APYV6F4G/ZhtNNeG98VXf9qXMPzpZwv+5R//AGevRb7Zav8AZFi2InyIifImyvdwGU+9z1T5vH5tz+5SKGg6raz2f9i3aKkP3ET+7Xl3j/4SXHh/Vf7T0/8A1P369C1XSvL/AHsH+urb0HWLfUrP+z7779fYSj7P4D5jnPE7PZY6lbarH99PkuEr0620NN6Xdt/qZvnq/efC/ZNM9t/HVzw9psulJ9kn+5/B/sUvrHN7hIJo8V0n72Kq2q+HH1zRPsTf8flv89u/8ddJ9hltX2N9x6uTadLYzQ36/c/5a1yc5J57oO+HWIdTb9xDff6HdQ/3LhPuPXczaV5/zr/rqfq+h28bu0Cf6HfJsdP7j/360tN3vpqeb8jw/I/+1R7YCzoOovJ8kn+uWuk8yuR8jy7n7VH9+uls5vPtq4a8ftFD36UlLNTErnA57xFdf2c2m3S/chukR/8Acetub93eI7fcas3XrH7VpVzb/wC3vqb7R/oNtcf8tkbY1aklzf8Avq+J/wDgpX8D/wDhNfh/D4t0+Lff6M3z7P7lfZiSf6TVPXtNtNY0m8srxPPtriLZLD/sVpEJH899nJL5L/wJ/HT/ADJbq8S3X7ifPLXuv7Vf7Pt38BfiRqVvAn/Ekvn+02U3+x/crxPQY/tT/N/G+9686rHkkbm3YWvmbL2f5/k2RIlXEku9Y+SDckL/ACO6fx0Wdr/alz/zws0/8i12FhBFBbJ5VY6hqVtK0ryNkXlfcT+D/wBkq5qWq2mhwo8qfarx/uW1Q63qr6bD8v8Arm/490/j/wCB1Q0HQ3nm+13n7+b+/wDwJRqGpNYWt3qNz9tvH2f3E/gSuwhj+SHb9+obbyrWq39pJqVz5Vtd3Dp/04Jvf/vv+CgNTqobpLH97eXEVr/vy/8Aslb2mztP+9tk3p/frldN8M2Wm/6Q1otrM/8Ay2uZd8z/APA3retoNP3/AH7f/v7WfOGp0mm6x5Fztb79fTP7Meq+Zr14n8E1r/7P/wDZ18zabH+7+b7n8H8aV9D/ALK/lQeJ7y3X7/2d/wD2StAj8R9SpJR5lR1IkdcsonpwqkyVNHTIY6m8usPZHV7UmSSjzKh8ymPJVxiYykTPJVC4oe6qhc3VanLzENx/rKzbm6qG/wBSrktV1ytuYwkbdzdVWS6+euVfWf4as2199yjmIO5sJPkrYhrm9En+Sukt6zLLMdP8upoY6m8us+UDNmjrKuY63po6xL+pN4yOY1yT7/8AuV51rc/z13PiGT79eY+Ibr53rklE7aVUoXN1RZ3VYNxffvKmhuqiETqlVO5s7793RWDY3X7uiuk4uY+ooaJqZZ1NNHQZyMqaSqzyVcmjqhcx1PKBWmkp6SVWenpVEcoyaOhIKKv20da6m/KFtBXz3+3P8GZfGPwuufEtjFvvNMi33CJ997dH3/8AjlfS0NrW3Z2sV150UsXnwzJsdH+dHT+5WZmfg5Ja+RWlpWpS2v8A1xr7A/aq/Yjvfh7cXPijwTaS6j4Vf99LZp882nu/3/k/jirwG5+B+oab/wAhXU9N0v7nyPcPNN/3wiV6kqsTijSlP4TmJoIrr97U3g/UpfB/jCw1W2l+S0f50/vp9x6uJ4Hi+zfuvEdh52/Z92VPk/74qb/hC7v99/xPdJ/4HK/z/wDjlYVZUqkOSZvSpVac4zgbfx+tLvw74z8PfFLQ/nh+T7Q6fwun3P8AvtPkr698AfEL+3NHsPFXhq7ZIb5N6bH+5/sP/wADr5y8Bz2VrpV54U8WanpuqaDcJsR4d7um/wDg+5VPwrB4g/ZX8QzLeRXHiH4Y6m+/7fD++e0/2/8AYf5/+B185RlCP7if/bp9VKPN+9hH4vi/uyPun/hafh3xNDCnjLw750yf8v8Aprbf/HK2NP034a/aba40a4ntbnY6Jvuv7/yfx14vpU9l4q02HUNIuotRsJtjxTI++tvSrHQrWzf+07K8urz+BLZ0RP8Agb1rKJPJH7Mjb1j4M6x4HeHxB4e1X+0Uhf57Z7d/nT+Pe6V22ialFqVsjxy/ubv54v8AY/vpXN+GPGiWKTWUsXkaJcJ5MsMLvv2f39+/79VrP7P4Ov5ruLXftvhv+C2mt/30X9zZNvrrw552IjI7mG1/1Mtb1hY/arPyv40+/wD/ABdcZZ/FjwZ9m82LxRpOz7jo9wiVz3iH9pDR7F/sPheybxDqv3Ee2R/J/wCBzfcrs5ZHl8x3/wDwjktrc/8ATGnvo/2WzmuLy4isoU/5eZn2Iif7/wDBXz98S/2kPFvgPw8n/Evv9e8SXf8AqrbTbV/sdp/c+f7718u3/gr49/HdLn+2l8QajbXbu8sN/cPDbRI/8CQ7/uVNKXMb1YeyjH3j7b1v9rb4X+Efk1XxxpOqeT8mywSWab/c+RNj1yV//wAFG/gvBZzNB/wkd7Mv/LFNIdN3+5vrwHwf/wAE5/GGpPbf2hqejaJC/wB/Y7zTJ/3wleweEv8AgmD4Htb97vWvGGuaujp8kNskVsiP/v7K2lOlA4ffPPda/wCCqemQzTQ6H8L7q6/uf2lqqQ7v++EryDx//wAFFPGPi63/ANB8MaFoM/8ADdo0ty6f8Bf5Kd+0D/wT1+Ivw58YTXHg7SrjxX4bd99vc2fz3Kf7EyV57pv7KHxd1JJn/wCFZeINn8f+i7Eerj7KY+ecCGb9qj4m6l/r/Eq2qP8Ax2dqkNYOvfFj4garbf6T411x4f7iag6f+gVz2seDtb8I6lNaavpl/pbp9+2v7V7Z0/77p6R/arat4UoGc60/5j2zwZqlxfeFdKlubi4un8r53uZXd/8Ax+v1o+B+pRXXwX8JPF/DYIlfkL8PZPM8L2af3N6V+tH7Pvlf8KT8K+X/AM+SV+g5lThLA4eZ8rhqk/rFXnOquZ6ytQtf7RaukubHz6ynjrxqUonuFBNN+y/7dVrzw/FP+9X/AF1bdr3qb7LR7X3hlaz1JLWzf7ZceRDCn/Hy/wAm3/fpnhnxr4R8fPNa6L4g0vVLyH78NndI7p/wCvmb9t749Xfwns9H0Wx8OaTr0OspN9oTVYneHYn+wn36+SNV0fxBJ4V8PfE3QfC6+EdYe4fY/hW3lS28lP8Als+zfs/3K7KWXfWYc6nymEqvIfrvDa+f/oVz99fuvUNn/rJrWX7lec/ss/F6b45/CPTdduU8jW7dns73/bdP4/8AgdesX9r50O9fvw/+P183Lmo1ZUapvH34mbYQ/PNpV3/B88T0+2j+w3Oz+/8AI/8Av0Tf6dbeavyXkPzrVxpPt1ilwv8AF97/AH6AKbweRM6/36v6X+4Tyq5vWL6XVbC5S282O/t/vVf8P3T/AGOzlb77LsatvjgZxl73IdLzVepEk/fUy5j+euTU3IbiP7if31qtbQeQn2f+B6534u+Kr3wl4EvNY09InvLdk++m/YlfNXir9pLxr53lWctmkP3/ADkt0Sb/AMffZXXRoyrbHl4rH0sNLkmfWkP7mbbP9yobyP8Ag/jX7lfEniH40eNfEGlJaNrt19m+/vtvkeVP99K3v2dfjTcaP4qfwv4j1CW6ttTf/Qr+8l3v539x3eur6tKHvnHHM41Jxhynpf7S3whtPjp8N7/T/K8nVbRN9u/9x6/IK/8AD974V1W50q8i8i5hl8l6/b/UpJZLn7XYp5d/D/rYf4JUr8/f29vhfplrqulePdFX/Rr6X7NqFt/zymrjxFHmjznuxPmaw/cQw1pJdeX861zcM/8AH/cqb+0t/wAleRqbmrDGn2n7W3793/j/ALlXH1VNNdIk+e5f7ifx1gzaq8f7qxffN/HM/wA6JXvf7K/7K+ofGy8TW9Te807wSj/6RqSPsudT/wBi3/2P9usKtWNGPPM2hSnW9yBxPwx+EPiP4068+n6LpkuvXkLfvYYX/wBDtP8Ars/3E/8AQ6+4PhZ/wT50+wtoZfGniCW6f/oG6J+5hT/Y87Zvf/xyvoTwH4a0fwHodtovhzSotI0q3TZFbQps/wCBv/HvrtIX+WvClj5S+E9mOA9l8Rx3hj4D/DfwPbp/ZXhDS96fduZovtE3/fb11F5oWiT2/lS6Vpzw/wBz7KlPubry6wb/AMVeR/yxlP8AuVwyrM66eFPNPHn7KfgTxH511plq3he/b5/O0r5Ed/8Abh+49eafD3wPrvwn+Nlhpmput0l3E6W9/CnySp/7I9fSUevxTpu3/wDAXrjfHP8AxNdS8PPF881pqCTJN/sV1YPFS5wr4GPIei7DUyR1QSer8MlfXcp8xzFxI6Y/+rp6Ux+lRKkHOVpKrPJT5pKrTSVjyl8xTuZKxNSvvnrYuf465jVY6zlEOYwdS1L5Hrj9Vn+eunv46wbm1oiQU7OOti2jqtbWtbFtBQBvaD/BXYaf0rmNHta7DTYPkoAvw1NUKR1JQBVuZK57Vfv1vXlcxqsn7yoNjhvEM/yvXlfiSb99Xp3iST53ry7Wv+Ph65zeJzCf656sp0oeCpoY6fKEpF+w/wBXRT4YflopFn11bR1ZeOq0NTPJU8xvKJQuY6zXjrYmqhNHVGBlXMdQVPeVWrXUYzzK2LGsGaStvR+9Gp1G9bR1q2dZsNX7OSjU4ZGtXjHxI/Zh8KeNLm81XSorXSPEM0Tpv+zo9s7/AMDvDXrvn1C8lVymfNKB+YPxg+GXxd+E8017qulNPpVu+/7ZoNklxbf7+xE3pXlFh8VLjWP+PbxBau/8aTRRI/8A3w6V+x80leaeOPgR8MvHf/Ic8BaDqM39+bT03/8Afdbx9l/KTKrV/mPzNm8VeI7rzvP1NfJf72x02V0PhXx/4o0P72q/2jZzJse21L98jp/c2PX1F4w/YK+D+sf8eOn6l4em/wCoVdbE/wC+HR684k/4JyfD37X5s/ivxbdQ/wDPtNeQ7P8A0CtpfV5x5ZQCGIrwlzRmcX4Y+JXgzwrqX2ixtJfD14/zy2eg3qPbSv8A7cL/ACV3Nt+01p+q/wCiaH4U1TWrn/YRET/gddhoP7L3w38D2f2fT9C8xP8Aps+93/367DTdH0zQ7bytK0+306H/AKdkRK4/ZUPsnZ9crnld14q+JeuPD/ZXhSw0Hf8A8vN+7vs/4BUMPwyvdSuftfi/W7rW5v8An2hd0tk/4BXrV5JWJNJW0eT7BjKrKfxyObtvBuiab/qtHtf+BpvrVtfKg/1USp/uJTLmSofPqJSCJsWd9/pNdtomrV5cl1XT6PqVcsiz2DTdSrpLC+rzHStSrsNNvq5ZRLO5tr6tW2vq4+znrYs56epzDPH/AMMfB/xb0R9K8WaFZ63bP/HMiO6f7j/fSvh79rf9gDwZ8Ofh1qvjrwPd6lpyaYiPcaVM32lHT/Y/jSvvy2kqh4/8MxeOPh1r2hT/AHL6ymh/8cralVlAzlA/E/4d3X+jXkP/AE1R6/SP9if4hf2p4Bm8O3Mv+k6ZL+63/wDPF6/MfwrHL4f17VfD9z8lzaO8L/76PX1L8BPGNx4LvLPXbb/j2huvJuE/vo9fsFL/AGzKYf3T4jFS+r4rmP0ms5/Jm2N/qWqnqVjsfzYqytE1JNSs7a4gl320yedE9dbZyRXVt5UtfLT/AHMuY+mhOM0Y9nHVxKY8f2S5rgvj38Tbj4S/Dt/EdnZRajN9ohhSGaV0R977Ki/tZDPJf27fgLqfxX8A2eseHLdr3W9Ed5vsyfO9xF/Hsr5P+Evg/WvhX8O9Y+Kviq41LTtKt4prPSNBuZXh+1XD/J/x7v8AwV9c6V+2ksmgpd33hpYf9EuJnS2uPuzROibPn/g+f+OofEP7UlpdaCl3feBdN16/0zUPs1wkN19rhsvk370fyd//AHwlezh62Kox9lynnz5eci/4J06NrGgfB+/l1XT5dO+3X73MSTLs3p/f2P8AwV9ew3VfJw/aru5vE95p+jeHbOewtNPS/wDt6XTujo6b9ibIf/Q9lem/AH46Wnxl8MzXsWny6XeW+zzbaZ/7/wBx/wCDeleXjsNVlKVacTqpSj8B6xqVr5b/AGuL7j/fqnpt19nv3i/5Y3H/AKHV+G6qhqFr5f8Aqv8AU15sf5JGw/UtN+y3Lv8A89k+/s31Q03Tf7LX/lrsmff++/hetr7R/aWneav+uhrzi5+KdvazeVqFrLBc+a6b0ZETen++9a0Yy+AwlywnzyPSHf50l/uVc3+fb1j2d1FdQ7/4Nu+rMM9ZyibxMrx94Vfxp4P1LRFuPsr3EWzzpvuJXhth+yFdyaalpfeKLd5k+46aVv8A/H3evo1rrzIXl+b5E3/JXgOt/tneEbG5mSDw/r11NC+z50t0T/x+auSpjI4P458phVpUJe/VjH/t4dZ/sh+GrGwe3vNa1u9vPvpco8UKRf39iImz/vuut8K/ADwL4Lt45rHSF1O8/hvr7/SblX/2P4U/74ryPxP+25ez2aS6D4St4LlPuPqV3/7JDXletftpfEO33yxRaJp1hfPsaaGyf/RH/wBje/3K8ueeUJfbM/aYWj8Eon174nt0kmRFu4rXWP8Al3R3RPtCf+z14b8bPCOn/FTwTrGmTxRadrCRfPC/8bpXyR4k8Y63rmvQ63fa3eXuvWkvnW9zNcO7xP8A7H8CJ/uV9e/D3xVF+0F4AttTZWsvFVp+5uH/AIJX/vpXdl+Zxx37omOKpVpckD8tdS32tw8UsX76J9mz/bqm908n+jxP87/8fD/3K7n4/eH73wX8S9e0+8i8i583eibNn3/9iu//AGKvgXb/ABU8efbdXiafw9pLpNcI/wBy4m/ghrHEfueY9fDw55ch6p+yX+xSnjyws/GHjq0a18N7/OstKf5Jr3/bm/uJ/sV97J9i0e2hstMiitbO3TyUhhTYiVW/t+KNPKg2oiJ8iImzZs/gSuPv/GMSXnlL/HXyGIqzrSPtcPh4YeJ6Vpd1n/froY5K4TwzdbI90tdTDe1xRkdNWHOaHlxXS1D9hqGzvv31bEcmUrpjyzOOXPTOduPA9hPctdrLOk3+w/3q4rVfD8ula8m/50b59/8Acr12GOqGvaUms2b7f9cnzpXdSjHn5zhq1ZHMWclbFtJXPabP5bOrf65H2VvW9fXUpc8D5ucS+lPfpTIametJBGJmzR1WeOtJ46heOuXmCUTN8usHVYPv10j9KxNVrOUhcpweqwfNWPNW9rHaueuKg0H21dJo8P3KwbCGuw0eD5KANuwta27aOq2mx1qpBUEBvpal8mjyazlIuJm38n365jUo/nrp7yOsS/j+/WPMdZ5p4kj/AHM1eb6rH89er+IYP3leb6xB/pL1tErlOYmgp8MdTTU+GP50rQiUS/bQfJRWlYwfu6K5zY+mYae/ShI6Y8lZGkiG67VmzSVcmkqhdVcTMzbmSmJHRNHU0Nb6kcxQmjrY02Oqfl1fs6DfmOhto6sw1WtpKk5rY5ZFjzKheSmPJULz0HLImeSse+uKszXVYmpT1pykcxQ1KeuY1K6q5qV9XJaxqVHKKJDf6lVZ5KxPP/0mtKGSs+U3Casq8re8uq02m0AcfdVWmrrZtHrKv9NqDTmOb8z3rVsLqqbwVZtoKXKXznZ6JqVd/ol1Xl2lR16FoklY8oc53NjcV0NhJXMabJ/qa6GzqOUjU3raStWzkrHtq0rbtWfKZn4pfHi1/sP9rTxb+68iG41Wbfs+59xK9m+CEHn6brFlL9x3SuS/bh8Dy+Ff2qL+X+DVpYb+L/0Cu2+DMHkXOsW/99Er9e4flzZdKB8PnsfejY+n/wBnLxrLGj+F9Rl/fW7/AOiv/fSvoe1nr4hS6lsb6HUIJdlzb/x19Y/Dfxjb+NdFhu4/vp8lwn9x64cZR+2bZTjOaPspnosn/Extv9us260qy1m2fT9QsrW9tv4ra5iSZH/4A9FnP5FzWlNHFN+9jrwZR5D6IxP+FeeF402L4d0tIfKeHyUsokTyn++ifJ9ysqH4H/D+PSv7PXwPoKWbvv8AsaabFs3/APfFdbDJVys5SnD7QckTlH+Efgee+S6bwVoL3OxESb+zYt+xP+Afcq1Z+DtN8OzPLpGmWtl+6SH9zEifIn8HyV0NPSSoVSYcsShDPTJpKmuLX/nlVZ5K6ogMs7v7DceU33Hqr4m8O6FceS+p2NnNvl+R5rdH+epJqv2MkV9b+VJ87xfc31Ev54kSjzkNnsjZERNiJ8ip/AtTPJVZ/wBxc/Z/7/3KmT7lWXEs/wCsXZXw342+BfjiTx5r0WleGb+9sJbp3iudibNn++9fbaVN5leLjsujjo8szlxWHjifjPh7Tf2U/ibqOzdplhpyf9Pl1s/9A3109n+wxqt1DNFrXiuwtbab76W1u7/+h7K+vfOPrVZ5K86jw/hofH7xyxy6lA+Y/Bn7Gvg/wzMn9p3d/wCJby0f/R0v3RLZ0/3E+/XpbR29rClvbWn9nvb/AHIYU2eV/ubK7PWIPL+7XPalH9uhSVv3d4n8f9+vrsHgKGH/AIUTqjShD4D8+v8AgovYvP488N6xPabPOstjzbP9a6V9A/su+EYvhd8H9Nski/0y7T7TcP8Axu711v7QPwdi+NPgabT1+TUrd/tNq/8A02rB8I+IIp9Eh0ySL7FqVoiQ3FnN8jo9eHnWHnH4D6fLOTm9862bWPkeuV1W+ln1aF/9un3MlZupR/uUr4/kPqZfCeu+G9c/0P8A1v8ABXVWGsfJXieg33kbE82u2sL7508r+5XkSjyTO2EueB3P9sS708quj02+f/lpLXn1nqX8Ekv3K6DTtcik6UQlyCnS5zuoZ6spJ8lc3Z31bdtcb/lrujVPGq4fkOV1K1/srWN//LGZ62LaOr99axXSbfv1lWf+iXP2Sf8Aj+5X0mAxH2JngYqh9suL9ynpJT/Io8ivblE4ojKZJU2ymPHXLqWZVzJWDfzVvXlc9fw1mPlOV1X71ZT2tdJc2tVobWoCQzTbGuksLWq1na1vWFrVmZpabBW3DBVawg+Sr6R1iQM8umPHVmmPWEi4mJeR1zeo10+pR/frmNS+/UROs4nxDJ5e+vOtS/fzPXbeJJPkeuPm/ePVlHN3MFEMfzpWxc2tMSxraIy3p8f7uir9ja/u6KjlNuY+jn61C8dWXqF609kcvOU3hqndQVqVE8FX7IjmMSaCqzx1tva1QuYK39kRzFDy6v2dQpBVm2o9kXzGrDT3kqsklDyVvGkYSkTPJVOaemTT1Qmnrb6ucspD5p6xL+6qa5nrHuZK6o4M5ZVTE1aeuSv5K6fUo6568gq5YUuMzKSOrltHR5NWbaOvLq0uQ6ozL9tBVxLGoYZ60raSuKRpzlZ9NrKv9Drp/PqncyVAc551eaPUKabXW38FUEhoL5iGzhrqtKkrNS1rS02Cr5TTmO50eT/U11thXGaPXW2ElaeyDmN62rShrKtpK0kkq/q5nzHxt+3J8M7TxH428N63c/ftIne3evK/hX4cuJ7bWLiD/XIybK+2/jx4H/4THwa7wRb7+x/fRf7afxpXydolr/wjlnss5fn373m/j3/3K/TMoxVKGB9j9o+AzaM4Vf7pCk32r5G++n36634Y+OH8F+JEll+ewuPkuk/2K5vWNl3/AMTOD9xcw/8AHxD/AH/9uqbyRTW3mxVtOHtFyHg0Zypz54H3JZyJd2aXEEu+2mRHR/8AYq5bT+RXz3+z/wDE3y5P+EX1WX7/APx5TP8A+gV9CJHXylelyT5Jn6FhcVHEUuYvpHT0kqtDJVLXvEmj+GbNLjVdVtdIhd9iTXlwkO5/+B1xcp3G55lFYFz4u0TS9HTWLvWLODSm+5fvcIkP/ff3KzdS+LHg3R7O2u9Q8W6NZWd2m+J5r1Nkqf7H9+lyS7BzHY1Qmjrzmb9p74UQXENv/wALC0N5pn2IiXaPvd/9ysfxn+1t8KPA+qXOj654oSDUrf8A1ttDbyzOn/fCVtCjV/kI9rA9Vqsk/wBlud9eefDv9o34f/Fq5v7fwnrqajc2i75bPY8M2z/cdPnrwvxV/wAFIvAugX9zaN4a8QPNbyvDLvSJE3p/wOuuGGqz9zkM/axPsbUoIr6Hev36pWN9u+Vv9cleUfsz/tNaV+0J4e1K70+xl0j7JcfZvs1zKj7v++K7qHxNpWqalef2Lq1ne3Ni+y6S2uEfZ/sP/crD2c6UvZSiac51lPrOs777VV9KiUeQsdUT1a5qN46kDHuKx7m1rpJoKpzWtdlKYGIljXzN8dbWX/hcE237n2eGvrHyK+Ufi7ffbvivqT/88dkK/wDAK6qa9tLkPFzas6dL3CGznlgtk8/c6fwVcmk8+2/dS1DZ/vLPZWJNPLod58v+pd68nH5FGcOej7shZTxPVhL2OI96JcttSlgudnm/drtvD/iD+BfvvXAeIYJYPJuIv46ueHtV+5t+/X5njMLOjP3z9dwWKpVoc8JHrX26tjTZPMT91XMaJH56VqpY/P8Auq8Y9SJ39jJ9ltk/e1t2P77ZXAabHL/9nXT6bqUsbJF/6HWkJEVYHbIny1DNHFdJsb79VYb2Wp1/dv5td0JniTpFzTf36fZ5fvp916uPa0y2/f8Azr9/+Or6da+xwuK9tA+eq0uSZlTQVTmgrbeCqc0FdBBz00dU5rGuhmgqH7LVcpmcrNpVVk03567N7Ws2axo9kPmKFtY1sW1rTLaCtW1golEwJraP5KfT0jpk0dc0hco2o3kpapTSV50jrjArX8lclrEn366G8nrktcn+/WcS+U4nXv8AlpXMTQV0OsXXz1jvXbEZTSPzPkq/babT7aCtuzhrrjAw5iG2035KK3oYPloo9kbHqLyVWeSppqrPXqSw550ZgklHmVWemeZWHsjcv+Z71WuY6YklTSVvGIFP7PR5dXIY6e8FbRgEislD0bDRsNb8pyyKc1ZVzJWrNHWVcx1vCBBmzSVQmrSmjqs9rXtUqUTllEwb+OsS5grrbm1rKubGt5UohExPJo8utJ4KrPHXzWKw5tEhhq/DPVZI6enSvm6sTYmeemeZUL0lco+Yr3klMhgp91U1nHVxEXIYKvwwUW0NX4YK9GlA11NLSa6ezrm7CCuhs69eFINTbtpK1YZKyoauQyUeyMjSh/efI33K+S/i14S/4Qfx5crFF/xLb7fc26fwf7aV9XJJXlfx001PFWgvFA6Pc6Y/nK/91/7lbYWXsqp4WccvsPfPnjyPL/0hf9S//oFYj2v9m3PlRf8AHtN88X/xFPTXE0d7Z5Yt9nM+z/rk/wDGlat/apqVt/cR/uP/AHK+s5z4Qx/9W+9X/fJ/H/dr6w+Cfji48deFv9Ot2S8tH8l7j+CWvlXw9ay+I9eh0L7mqu+xP9v/AG0r6rfxHonwdtvCvhdU33N9KkP+3/tvXgZpXpUo+8fSZNzw5pfZPRXjr5x/b80P+2P2cNYlb/lxuIblf+APX0iv/TeuD+PHhV/F3wi8W6P/AAXGnzf+gV5eHqctWEj66XwHy/5n/Cwv+CcNy/8ArptPtHTZ/wBcnq1+z38BfCv7S37Ofg//AISiW/SbQZbi2i+wXHk/991V/Yl/4rD9lHxz4Xn+/DLdw7P99N9a3/BNbXEj+HvirRJ/v6ZqTu6f79exXUo0qvJ9mRx/ynhXx4/Z98K+APj14M8D+Cvt73N28L3T3l15z7t/8H/fFb3xj8A6PcftwaJoniC0W90fU0t/Nhff+9+T/wCwrp/gPv8AjF+3B4n8Vy/PYaPv8r+58nyJ/wCz1lf8FENJvdJ+Nng/VdMu/sV5d26Qpcp/yyffsR//AB+u6lXn7WNGcvsmHL7splLxZ4A0n4BftteD7Twnb/2fpt9s/wBDR3fbv++nz1Z/Z50rTNO/bM8eeH9Ssre6Sb7Q8SXMSPs+ff8Ax/79cb4m8LePf2V/id4T+IXjaXTvGX2p0/0953mdP7/3/uPs+5VD46+A7f4jftbQ6ZZ6q+kQ+Jore5S82O7rvSuuFp+5z/Z+IR9gftMalceB/hLqWu+Ffstlf6NcJcp9mTYnyff37P8AYrwz9ljwz4m1H9nf4leMvCupf2R4m1a9mvLebYn8H3/v16F4b/ZXX4NfBHx94fi8QNryanbvN89v5KI6J/vvXmX/AATZ8canH4e8T+H9V8r/AIRhrjyYt/37e4dPuf7j/wDoded/y4l7L3jrX944/wAP+PPjHa+KrD4ZeOvGDaff+JrdLzRdetpfOe3m/wB+LZvT/Yr1b4e+IPjv4R+Pth4A1zx7pfiS2S3S/dL+0SFNQt9/z7H2O+9Krfs8/FTQND+IWt/DrxVFZprGk6hNDot5conyQ79/k73rc/bSku/BaeDPihpSbL/w3qSJcbP47d3+eqlDnlycnxAdV8bP2nfGHwH+OWlafqtvZ3XgDU0R/kt9lzEn3H+ff/BVr4y/tUeIvgv8WvDa3yadefDXW4klS/W3dJk3/wC3v/g/3Kyf2sJLLxd8E/D3j2xT7amk3Fvfv/t2kv8Ark/74rzTVPDMXjHwHf8Awn1B2f7Db/8ACQ+C7/8A562n8dsn+5XPHDUuWEpQ/uyCU5Hu+m/HDXdL/ae/4Q3Wr2zn8K63p6XmgTQ26J8/+29fRclvmvym8TeMNT8D6Jomi6rKz694Iu4dV0O//wCfvT3/AOWNfqJ4L8SW/irwno+tW3+pu7VJkf8A364sdhfq/LOBtSlz+4aX2WvnXxz+z34ltdQvNY0+4XW4ZmebyU+SZP8AgH8dfSlfOnxO+IXij4NfE7dplx9q0TUESb+zbz54Uf8AjRH/AIK8OvmMsDH2pxY6lSnS/enAW0D2qOkqNBMr/OjpsdKyvElr58O/+5X0Noni7wR+0Bbx297C2i+INny/P8//AAB/4680+K3wv1jwL88i/arBvu3ifc/74r3MBnNDHQ92R8VXwEqP72j70Th9S/4nHgDf/wAtrH564/Tb77DNC/8Asb/9+uz0GRI9NvLRvuTRVxKaO91o9nFB/wAfNvLND/3w9Y5tgIYuleHxHvcP5pPCYj2M5e7I9O8PeJot6V22m65/zy+5XzwmpXFijo0Xzo/3K9F8N+KvMhhhlr8jxGH9nM/dMPiOeB7NbarFWrbT/Om6X5K8x0fUvLm82u5sLqKZ0/5Yf+z1w/Adx6dpc3+jpT7j/WVg+G5vnrqvLikTZXVH3zyqvuSH6DJ871sWcn77Z/frE02P7LM9aU37hElr2MHLkPExUec1XjqF46uR/vkSX/Zpjx19OjxTNeCofJrSeOqzx1vEgpvHVCaOtXy6hmjreJnzFBI6vw1D5dTJWEjeMSylVpqmqtc/x158jq5ShNPVOaei6+/VZ568erI9CETNv5K4zXrr79dPqs/364DxDd/PURIlExLyTe9MSCq0P7+531fj+8a9fDnnyBOlb2mx/JVCGOtWwjr2oUjh5jVto/koqzbR/JRXV9XNPanbeZULx06m13Hj+3IXjqtNVmaSqE0lcsono0qo+GSriSVleZVyGSrjSN5TNKGnv0qmklPeanyhzj6KrfaqY91SIC4rKmjq489VnrupRFIp+XR5FWdhqZIa9DmOKUjHmtayrm1rqntaoTWtbxqkcxx80FU5o66S8sawbyOuXFR5wjIzXqFJKLmesqbUq+NxUeQ7Ymx5lOrFh1L/AKa1Z/tKvLEWXq5b1mpfRVMl9VjOks5K1bauYsLquhsZK9XCm5vWdbFtWJDJWlbSV7sSNTetpKvwyViW09X0nqJRMi+slfMHja61vR/FWsRXn/HnM7/+P/cr6T8+vJfjlpMU6W13/wA9kdGpQ9w8LNo89DmPmy31W31z7ZZXP30fybj/AOLrHh1i78F6l9kufns3/wBU/wDsVm+OZ5vD+pW2sW3+pf8Ac3qJ/wCh1pWepWniaFNKuf8Alt/qpv7n+3XsUKvu8p8VyH0J+z/oen+MdefWJYld9Mi863m/55PXhXxF+Lf/AAl3xgvLjUIv7Lube4RLJ3/jRH/9nr2PxV4i0/8AZJ+HaaLbS/2prGsW+9H/APZ/9ivmy/g0/wAeabv/AOXlPn3/AMe+vyrifH82IjCB9Cv3MYQP0v0e+/tzRLC9+/51qjo9aKRpqlrNZS/fdHR/9qvjT9jz40+INN1t/h/4l/03TYYt+n3L/ft//sK+w5rGK7ubO4+1yo9u+9dn/LX/AH69nBYiOIoKcD6jC1PbQPzz/Z5+JWkfsxfGv4neD/HdxLpGnXdw7xPNE7p999n3P9iqH7KvjRPDurfHTVdI82fSvsE15buibN/zvs+/X3P8WP2evh78bEhuPFnhq31S/t02RXKSvDN/32nz1zOg/CDwP8OfDd/4a0Pw7b6do+oJsuod7v8AaP8Afffvr66njKdWMuePvSsYzpSPjL9iv9oT4f8AwTsfEl34s1OW11jU7vf+5spZvk+//AldF+298RvC/wAafh14S8a+Eb37bZ2OpPZyzPE9v8//AANK99s/2U/grs2L4A07f/ttK/8A7PUj/s8/DfTfDz+H18H2f9gzXH2l7B9+x3/v/fro9vQnX9r9oXspcvIfJH7Tn7UnhX4zfCvwz4a0ay1KTW7R4Xlea38lN+zZ8n9+qH7RVxqHwp8VfBnxRqCf6fbaXC7wu2zc8X8Ffd/hL4JfDfwzJDe6H4K0bTrxPuTJapvT/vuu0uLe0mmRru0t7p0+47ojun+5U/XKdH4Ik+yl9o+LfBP7emsfFTxlZ+Go/h79l0fU3e2e/S9lmdN6f3Ehrm/2QvBeu+GfGHxC0q+0TUbLTXld7e8ubd0RnR/k2PX3zM6Q/wCrZk/3PkrKv4/tVEMZT+xHlNfZSPgDx54btLr9rZ9J1pPstt4s094W3v8A8vGz5HT/AIGiV7BbWuu+P/2Y/E/hLxZEz+J9HimsLjzvkeV4vuTf7e9K9vm8K+HdV8T217q+hWd7qUP/AB63M1ujzRf7laviTSkkR73/AGPs12n/AD1h/v11yxXPOBPsz5m/Za1z/hbH7Ieq+Grn/j50+3uLDY/+58leJ/Cvwj8WvHHgGw8YaL4qtb228B3T/YtEuU2TReV8jwo6J9x0/wBuvtL4V/Bnwf8ACS21KLw1p8tqmpy+dceddPNv/wBze/yV0HgzwH4a8B2d5b+HNJt9IhvrjzrhLbf87v8Afd6r2vvS5A5T5g+JnhXSv2j/AIMp4j8NRL/b2k276lb238ctv/y823++j769m/4J1/EJ/FXwZ/sWV/8ATNDuHtvn+/5P8FegeEfAHhLwdfvLpGhWelzJK83+jb03u/36vfDf4c+D/hf4m1JPDnh9dIudY/0y4uUd3+0Pv/23rzsRV5qXsmXSj7x65zXkn7UXhn+2PAdtqsEX77TLje//AFxevVIZKm1rR4vE3h6/0yf54bu3eF6+PzCl7ahKBWIjz0pQPgy1++n/AH3Xt3gH47S6XaJofi9V1DSJU2edN99U/wBv+/XimsWNxofnWlz/AK60uHherjyefYQy/wB9K/J6WIq4Cr7h8LGrPDTsey+NvghDBbp4i8GSrqGj/fezSXe6p/sf7H+xXkGjxy2Piea3WLY6al9x0/v7KufD74rax8L9Uf7I/n6an/HxYP8Acb/cq/rGuaf4j+NkOq6U7fY9QurSb56/Xsizv69D2U/iCtGlOaqw92RpftA/Ba70mb/hI9Mi/wBGdN9wifw15FoOseWiJL8myv0HvtNt9V02ayn+5NXw58fvhXcfDnxO97bJ/wAS27f5H/uV5mY4P2nvxP1zLcV7GEITNvR9Y+T919yu/wDDE/n7H82vnjw9rHn7IvNr2bQZIrHTUlr42rDkPsqU+c9m0rxNFY7ErsofFVh5KeZLXzhc3z6x+6glrp/CvhzVZ0SWdN6J/G/yVjGUoFzpRn8Z9A2d9bzp+7p+pR+fZu6/f2VieF/Ngs082tiaSZ/k+1Km7+DZXbCZ4VWHve4aXg+6lvtNTzf79bE1YfhLS5dLaZWlUpL89bk1fV4eXPA8GrHkkVnqF+tTTVW/ir0YnFqMeOq01XHqs9bRMys9CSUPUXNRUPQpEu+qc09MuZKzZp68urI7oxC5krHuZ6mvJ6xLqevBqyPRpRKerX3364bW5/nrodVk+euY1P79aQPOxBTta0rOOsfTfuzf71dDpP8ABXu4P4jy6pfhgrVs4ahhrShjr6ulE4i5bR/JRT4o6K7uUs6RKHpkdPeOsD4qGIK01VnjqaameZWMj16WIIfIqb7PUyVZ8us41Tq+sFHmoJpKuPHWbddqvmOqlVGPPTEuqpzSVWSnGUTeUzS8+npJVBJKspJXV7WJyyqllKvwwVQta2IauUzzqtUPslVrixrSSkmrKM2Ye1OWvLGuY1SxrubyOub1WCu/n9w0jVPLtbj+y1w2q6r5Fei+JI68Z8YV81jD18PPnLkPib7LV+HxBFdf8ta8c1DWJbWq1t4mlrwTu1PeE1z/AKa1t6bqVeD6b4nlr0Lwxrkt1WmoRPWrCSuq02euA0q7/wBTXW6bPXbh5chtI623nrSSSues560knr3oVSDYtp6uJdVgpdVMl9XbzQmc5vefXm/xd1L7VZ7PuTJ9xP79ei+FYF1W+Td/qYfnb/crxP4ha/ZeJvEl5d23+puGdInrh5v3vJD7J8xnE/dsfN+sXX2XW7zSrz/j2m+dN/8AGlehfBD4V/8ACAW2peJfGemS/wBiWMX2zSrnf86P/tp/6BVm5+FfhrxV4Zm8UeJfEsui/wBmXH2bZCnzy1wfx4+L2meOE0fQvC+t3Go+G9LtfJdPnTe/99/79eRmWaQwkJfzHnYWlyR9rMrfEv42f8Lp8STPrWn/AGK2hTyYof44k/57b/4//ZK83vNNvfCN59otn32z/Ojp/GlQ/YXnhhfzf9JT/VXP/sj1Z03XHsUe3vot9n/y1h/uf7f+5X5HWxEq05TmEpc8uc9s/Zp8XaVffFHTUvPke7ie23/7b/cr7GfUbrwjdbZf39h/c/uV+cuieH0g8SaJe6LL/rrqHZs/g+ev0suY01jTUt5f+Pnyvn/36+44br/upUj28ul8R1NjdeZa2FxB/qXTf/wCp7zSrLUv9bbxT1Ho8PkaXbJ/cSrlfQy+I90xG8F6V/z6eR/uO6VUvPh7p91/y8XEFdUn+rryDxJ8TPHXhXxHaaXLoGl6iNQldLP7Neuj7P8Ab3/cqKlRwO3DYSWK+E6m2+G1xa/8e2qv/wADSrk3g67/AOfqL/vh6ydY+LjeH7Wwi1DQrp/EF2m9dFsXSZ0/4HVnwr8XNM8SXM2mzWV1pmr26b20u8i2TMn+x/A9Z/WnI3/s/E8vNy+6Tp4V1WD/AJ5T/wDAqoXnhzUEk/49/wDvjZWvoPxL0TXtLvrqNnsk093S4hvPkeKprPxzoN94f/tf7b9l0v8A5+blXhRv9zf9+tI1jmlg68fsnnGvaVdQfvfsjQf8Ap9nqqSQwyt/H8kteg+HviB4c8VM8Wjarb3syfeRG2P/AOP/AH605rXT775G+zu/8afJXVHFGcsLVjL3onjPlvpupPby/c+/F/uVcr1G88F6JqLo8tlbyOn3Xh+TZ/3xVB/hzpX/ACy8+H/ge/8A9Drpjizn5Gee+ZWxoL3t8nlRRNPD/f8A7ldPZ/D21sZvNneW9T+59yuvsLS1jt/KVfJhoq4z3Rcpydhug/dTyrNN/sV0Nh++TZ/dqhqvhn+zdlxB5rp/H89TaJJ5iba5ZyjWhzAfLX7Sfhn+y/GF5cRf8e2pxfaU/wB/+OvNNHn8zTUT+49fUv7S3h37d4Shvf47GXY/+49fJ3hj93c3lp/wOvyDOKHsa8v7x8HmNLkqyGarB9l1L5vuTJXZ+BvJ1X/hXu3yvtiS/vf7/wAk1cl4ng8jZcV1X7P2lfaPiRbP/wA8oppv/H69PhiryYyJy0ffnyH2ZZyVj+P/AAPafELw3c2NzFv3fcer9tJV+Gev0+rA/RYdD83PFHhG7+HvjaayuopY/Jl+R3+46V3mlax9uhhSvo39of4L/wDCytH+12PyaraJvT/br5C02+l0e8/s+5iZJoX2Pvr47McH9uB9Zl2K5vcmezeG5P8ATEr1Gw1XyJki/uV4V4Y1y4und4v4K7Pw9fXeq3Kbpf3KP9z+/Xzcon0vNzns1n4girSTUv8Al4nl2JXDW0Hlp5v/ADxqn9uS6vN93LL9gt/nlT+9WEpGfIe2aDrEO3esvyN/BXTtJ9ohSvDfCvjhNYvHdv3aL8kSf7Fes6NfLdW6eXXsZbipc/IeDjML9suzVD5lE336heSvuInzEhWqN6PMpjyVsZEL0x+tHmUtcVeR3UpGfddqyrmStW8rEvK8HEVT0aRm3klYl5PWreVg38leLGrzyPTlV5IGVfyVzGpSfPWxqU/365u/n+/XoxPGqyK1tN++euh0qb93XGPP89bGj6l9yvWw8jkO5s5K2LaSuYtrqtuznr6zCy90j2RvQyUVTinor2jf2R1sNTPUMNXEjrz5H43Sqmbcx1T2VvNa1D9lrllI9TmM2GriSU/7LTPLrkN/azCasq8rSmjrKvJKZ20K5j3MlQpJTLmSoYZKIyPQlVNKGnUsNQ+ZRKZxRr85q2EdbCVlabWrW9KqctWRchjoeOn2cdXPJrb2pETBvIa56/grs7yGsS5taPrB28p5X4ksa8T8Z2P2Xzq+kPENjXifjnSv9dXmYiXOejhZe8fPfiS1rmIa7/xPa/66vN/P/wBJrztT2uY63R69F0GvLtEuq9O0Sf8A0atB6noWlX3+prs9K1KvOtNrp9NnqjbmO/tr6r6XVcrYXVbcMldcJEF976mPqVQzVWhnt47nfP8A6mH55f8AcqquK9jSnOX2TCrLkhznT6rqsvh/wfNDF5r399shRIfv/PXNWPgvT/Dnhe+1XxhpWo2um2jp9lS2+T/vv+OtK/8A2i9K0uFLXwxpv9oTf8/lz8if8Arwr47/ABB8VeLPCV+93qEu9f30VsnyQq6fP9yvgY8Sww9OcPiqyPkavsubnnLmJPjH8YtC8QaJD4X8NaI2nabby/abjztm+V6+WvFuhy6HeJqtj/x5zP8A98PXT3PiNPEem2HiWxf9zMnk3qf88no+3JJbfZ7lPtVm/wB9H/jr5rEYqriavPVOGU5TMSz1Ly7b7Xbf6n/l4hq/9lTWLbzYpVSb/lk/8D/7D1lTaU/h+8SW2/f2Fx9x3/8AQP8Afq/bR/YX+0WP/HtN99P40esxl/w3qV34R1u21XT7dp0tJUmuLD/cr9F/B/irT/iV4J03xLpiNBDcRf6l/vo/8aV+eM0f250uLF9l+n/kWvu39n670zUvg5pV14euIp3hTyb2z/55Tfx70r6vh2vKFXkPWy6fvch7xbf8g+2/3adSw/8AHtD/ALlD190fSCV5146027vvih4KuEtJXtonm82ZEd0T5P8AxyvRaVKzqR54nXQxP1eR5P4q1KLwH8YLTxFq6N/ZF1ZfY/tiI7pbv/t1h65rFn8TPix4am8NzfbY9NdnvNShT9yif3N9e4zQRXX7qe38+H+JJvuVDbWNvpqbLa3t7X/riiJXLKievTzSPLz8vvcvKeMfFHwVBP8AErw40VvdfY9Tl/09Lbf5Muz+/srpPid4NuNYbRb2xsl1CLSZfn0h/uSr/sV6HTGjrZYePvGf9q1Hy8v2TyD4iAeJrPTptB8N6pa+IredPJleweHyf99/ubKZ8bvB2l2Ph3TdTbSrdNXuL23S4uYfvtv+/XsUM8tTXMFpqSolzbxXSff2Om+olT+IqnmvLKPu/CeXeLpNL+EvhGf+xLT7PqupfuYo0ld3d/8Ac31gfDrxd/wiPiex0e51q/1S01OJPnv0lTyrj/gafx17PeeHNK1XUrbULnT4rq/tP+PeZ0+eKq3iHwxpnia3S31K0W6SKVJov9l6x9nL7BvHMKHJyTj8Rr02hI/LVEX/AFKrs/v09I69A+anuaVm+9Nv96uYhj+w3zxN/C9bcfaqGq/65Jf79Zx92RJH440eLX/C+r2Lf8vFu+2vgpP+Jb4nhf7iP8lfohD/AKlJW/ubK+Ffi94d/wCEd8Zava/8+8/mRf7lfB8RUvhqnzGc0vhmZ3iGx8+wm/vp9yvRf2WtLtL7StS1CXyvt9p8ibPv/PXE+Z/aVh5v99K3v2aY/Iudbf8A54v5NeTkMpfXIHj5d/GifTNtPVyGeuVh1Kr8Oq1+2+yPtpSOnS6+Svmb9qX4Q+Zbf8JRpEWy5h/4+ET+P/br36HUqNetYvEGg3ll/wA9otlcVbDmlHEckz4b8B3D30Oz+D+N69s8MR+Q6JE+yvMdH8M/8I/4qv7dvkS3lr1Tw99n+0/N/cr80xUfY1ZwP0jCy56XOdPealFptm6Sy/wfc/v1xNzY3skLytLv87+Cjx54gtJJoYraXZCn33T7lcH4n+Jv9m2dm6/IiP8AO9eby852nVeFbW78M36Jqfm/ZriX+Cvpvwbr1lcIkVt/s184J400/wAXaCnm+Ujon367v4HX2+zubia6W2sLT/vtq3w8ZQmcuIUJ0j3y8qk0lUbPxNZa5C/2F/MRP46e89fpGF9+kfA4qPspD5p6heSmPJTEkrrl7kDliWUoeSmeZVaaSvmsRVO2JDcyViXklaU1Zt5HXz1eZ6MZGPeVzepSfPXSXn+reuJ16T79RhaXvBKZj6rN+8rBvJ/v0alffPWJeX1ep8By6lPUtS8ibZU2j6l5k1cfr1981X/D11++hq4VeQ3pUueR7Bps/wDoyVt2c1cfoN18ldJbT19Lg8Qe7SwR0EU9FUYpuKK936wd31I9IhkrVt65W2vq6SwnrmlVP5ioQ980kjpk0dSefUbyVwymfSwoe6Vn60x6Ho8yo5i/ZFa6rBv66G5rm7+T/XVcZEcpzd5VOGf/AEmptSnrE+1f6TRznV7/ACnWpJ/o1MTrVOwuv9GqbzKZyxjLmOhsJ62IZK5i2uq1bO6pRCqdbYVfes3TZ60nko5y4RM28rHuZK0rysS5kqOY7omVqVeV+MNK+1edXqOpSVxOsdqwlI9CjH3j5v8AHmj/AGW2mrwGaT99NX1L8SLT/Rpq+XdbtfI1KastT0zY0mevTvD11/o1eUabXeaDPXTGJPMeo6VJXVWEdcr4bj/1Nd/pVrV8ocxpabHW9Zx1TsLGuhtrWt+UvmGeXXnvxs1X+yvDcNpF9+7f5/8Acr07y68Q+PE//FQ6bF/zxt//AEOvnc7q+xwcjy8dLkpSOS0q6+yU/Xrr7VYbKxIZ6meSvxmUffufI8x5F4e07/hB/HOpaJc/8gTWd7xb/wCB62LzTfsO+0b/AJY/+PpXQ+M/DKeILa28r/j5t/nim/uPVazjfVbbyp0/0+3++/8Afr0Pa8/vClI5v/kG/up332Fx/rf+mT/wOlFzpsum3LxbN8LrvdE+5Kn9+tia18z5P+WM33//AIiodKki2JpVz8ib99vc/wByr5vtj5jHs7r+zblPK+5/B/8AEV73+yj/AG3P8TvtGlXbQW32Xfe23/LG4T+DeleLX+lfJNF/H/y1T+//ALaV6L+zT8VLL4c+OfK1OLfpup7LZ7n/AJ5f7dexltWPt4y5jtws/wB7E+7PjZ8TE+Ffwu1LxGtv9qmt4kS3tv7838FfPfgb49fGDwj4s8Of8LM0pP8AhGfEjpDb3KRJD9nd/ubP7n+49ezftOfDm9+KfwWv9N0aJZtSVYby1hX/AJa7Pn2V458LvjJ4c+Ny6L8Pfij4fuNI8T6ZKj2v34Ulli+5v/jR/wDYf5K/XaXL7L4eY+4ie0+Cfixe+IvjF4z8Gy6fBHZ6DFC8Vym/fLv/APHKfZ/HSyvvHHi/w42mXW/w3ZfbLi5R02Sp/sJ9/fXE/CGPzP2nvivL/GkVpClcxo//ACcT8af+wKn/AKA9XyxbsTyntPgn4zaL4/8Ahr/wnFnaXlro8KSvsuYk875Pv/cevI7/AP4KAfDqD/UaV4juv9tLWJP/AEOatf8AYtgtNY/Z/s7K5t1urZ7q4R4ZvuN89cf8d/A/hrwd8YPhLb6R4f0nS7Oa7dJba2tUhR/9/wCT56cKcfa8kyT1fwT+0h4S8YeAdV8ZRteaRommS+Tcf2kiI7P/ALGx3rxS/wD28dYvr973Qfhve6j4YhfY946Sv/wPeiOiVtftH+HLLxN8UPAHwy0yyg0vR9RuPt+oW1hbpCkuz+/sr6Z0rQ7TR9Kh0rT7dbXTbdPJS2RP4KP3cfe5Rnn3gP406V8XvhjqXiXw/K1reW9vLutpkTfazIn8f9+uV/ZL+OF38WvCupW+tXCv4h0+42SuiInmp/A+yuL0TSbf4X/tSeJPDWkRfZdK8SaLcXn2ZPuJNs/uV4F8H9V1v4GX9n8S4PNuvDE2pTaPqsMKP+6+f771sqcXCRufXXwL+Kmq6xN8SLvxPrHn6bo2oOkTvsTyoUrM0v8AaQ+IHj+a5uPAfwquNU0G3bYmpaldfZvtH+5XgXhnxP8A2x8K/j3e6HK91ZzXv2mJ/ufuXr69/Z41LT5/gz4Pl0zb9mewT/U/3/46yqUuTYgxvBP7RCaj4htvDXjjwvqXgbXrj/j3+3pvtrj/AHJq7DxL8X9M8N/ETQvBstpdT3+sJ/o80OzYn+/vevOP2zv7P/4U48tzt/tK3uIX02b5N6Tf7Fcrr11dX3x6+Ccuof8AH4+lfvUf7/3Kw5Ob3gPd/i78ULX4UaLZ6hLp8uoPd3aWaQ2zonzvXUXMnmQ2csqbN9eG/tST/wBq+MPhjoUf37jVfOZP9yve7+Dy4UrHl+ENR+lfPC6V85ftUeHPL8QWGpfwX0Xkt/vpX0PpM/mO8VedftIaP/aPw7+2/wAdjKj/APAK8HO6HtsPKJ5WOpc9CR8x+G/3dgif8ArV+F11/Zut+JIv+mqPWbo/+rdP9vfWr4eg/wCJ9rcv9/ZXw/D/APv8D43Lv94PUbbWK0odSrjLWti2nr+haR9fI622vq3rC7rhobqtiz1Krq4fnicvMcB4202KDxJcy+V9+ub1Kf7LbbW/j+/Wl8Ztcisby2l/2K8f1vxb/aNt5UUtfkeaUuTFSP1PLZc+FgehaV4m8NRw3lxfXUTvCn3PkrktV0ey+I0MMTOsEMz/APjleUXnhXULqzubdZZf3z738n561fB9jrfgtN8srSW38G968TlPVO5v/Adx4Hmtk+0Sz6b/AM8Ur1G8gSTw3Db6ZcLBNNs37K8N1v4qXupXkOlW0TXs038b/cirpPDHiDUNH2PdxNJD/sf+yVjIqJ9gfDTSrfTfCcNvAn3U3u7/AH3etK4mrM+GqXH9iwXVzLFsdEeKFP4K0PEMlrHNvg/j+/X6Dk1f20fZSPis2oc0vawBJ6uQ1lW0lbFnHXo46XIeLQH7KheOrvNR+XXx2IlznqRiUHjrNuY623qhcx15com0Tj9SrzrxVd/f/wByvQvEMf368u8USfO9e7haBjI4nUruuev77zN6VsarH9+uZvPv1jiohEq6h/x71f0H93sqn5dXNEj/AH1eXUkfV5XQ947/AEe6+5XVWdx8lcZpv8Fdbpsld2DxR9z9XjyGxbSfJRSwfcor6D60Z/Vzo7a6/wBJrqtNuq83/tKun0rUv9Gr0ZSP5WpYf3zs/t1H2usH7dUyXVcXOfQQpGw89L59Yz31CX1HOaSw5qzSf6NXN6xJWr9q/wBGrmNeuqOcw+rnH63dVz39rU/xPfVx731HOdUcP7p6pol9/o1aXn1574e1z/Rq6S2vq6jz5UuQ6dJ60rC6rlYbqrltfVEjDl5z07Srqtjzq4PStVroU1Ksy40ia+uqwbm6qa+uq5i81KolI9GlSH393XMX89Wbm+rHuZKjU6ow5Dg/H8f+jTV8u+J7X/iZV9P+OZP9Gr518SWv+mVodJlabBXW6VHWJZ2tdPpNenCJxHpfhWT/AEaGvTtDrzTwxJ/qa9R8PQUjXU63TYK1UjqtpsdauytdQ1K3l186/Fef7X45mT+4nkpX0mkdfOvxjsdnjC5u/wC46f8AfFfE8S/wInlZj/CODf8AcPT7ySptSg8uHzYv9+s3z/Ps3f8AuV+X8p8oMW6rE1X9xefa4qv+ZRNHV8pcR8McWsW3mp9/+NP7lYmq6V/yyl+//BU1tPLpVz5sX3P466eb7JrFtvX9xN/c/v0e9ADldPuvt1t9ivvkuYf9VN/HXN6xB9lfzV/10L79n8FdDf2P8a/65KrX8n9pW2+X/XJXXR35y0fd/wAYPihrvgf4S+D/ABV4auP9DR7T+0k+z+d/o7oleY/tMeLvh/4wvPAeseGL3TdU8Z/2rb/8g2VHm2fxpNs+5/wOvQ/2aZovHHwEsNH8Q28V1DsmtvJufn823q94A/ZF+HHw58Z/8JHp9leT36/PbpeXHnJav/fSv2TA1IyoQmff0Zc1KBg/B++TR/2oviRp99L9lv7u3tLm3R/k81Nn8FYXhK6i1X9pL4zPbSrdW39lIjzJ86b9j12X7Qn7Ldl8b9Ss9asdbuPDfie3TYl5DFvR0/261fgn+znpnwT8Jaxp8F6+r6rqyv8AatSmXZv313c0b850cxzf7D37z4KIn93Urj/0Osj9rFPL+JHwlu/7mq7K4vT/ANiv4oeH4ZotD+LS6RZyyvMttZ/a4U+f/cevW/GH7Put+MdB+HtvfeJYv7S8M3CTXF5Mjv8Aa9n+/wDPVynH2vOByP7VUd38Pfib4A+JcUTz6bp7/Y73yf4Ef+OveLP4o+Er7w2murr+nf2V5W95vtSfL/v/AO3Wnr3h/T/FWlXmmarbrqNhdxbJYZkrwaT9hnwPJc+bFquqJprvv+wI8Xz/AOxvdKx92XxBqYnwivk+OH7Rnif4hWqSTeG9Lsn0qymf/l4Z/wCOrn7LvhnSvEfgb4i+F9VslutNm1q4SWF13/fr6B8JeD9J8CaHDo+i6fFp9hCn3If8/PUPhXwJ4f8AA63iaLp8WnPqFw9zdeTv/ev/AH3q+YOY+WP2Z/h7p/hj4qfF34es/wBt0dFSH5/nd0f+/XNWdj8cv2TdVv8ARPDnhyXxr4Jmleay8m3lufK3/wAHyfOn/A6+37fSrS1vLmaC0gjmm/1syIm9/wDgdXK09oZnyj8Ovhr46+OfiSw8W/F+JtL02x+ey8Nv8ib/APbT/L11Pxv8B/ELUfit4Y8W+B9HsNR/sm32Kl/cbER/9yvebmGiHzaUh8x5J8N/hL4y1z4hQ+OPibcab/aVpFs0/R9K3vDb/wC389e5ah/qabbSU+8n8loUrkl8RepTsY/stxuqr4806LVPAmu2n9+3ep5k/fJ/v1qTR/aLO7i/vRbK58XDnpHJP4D4T0393Ns/2NldboNj5f2m4/juJd6VzCQfZb+5t/7krpXcp/yx/wByvheHcP8A7f8A4T5HL6X740raGrKdahtpKtV+3Yc96oJvp/2umPVCaSvdp+8jy5Hnvxs0e98TWafZNu9P79fN7yXeh6r9nvvNd9//AC7RO9fc+iaHFdWc13ff8eaf98V57NpqeI/G32Sxt1tbaH+PYlfjOcSjWx8oQP13J4yo4WM5nH+GPBep65pqXFt9oRNn8abK5jxt4gu/A8L2k+ny3V5N8if3Nn+xX0Ul1Fpv+jxfcT5HesfxBoGn+JES4liX7Yn3H/uV7MuFpSwvtY/EeR/rBH61ycvunzro/gvU5Jk1iW3aBJfnfZ/6BXq76xb65pqafFaeQ8KbER/4K0ptNu9H+RU+1Q/7dZWm/D3VfFWt79Ff54fnlmf5ESvgauFq0Z8lWB9Xh8RSqR54HVeG/EHiONLPQoH8h5vv7Pv7K9dhtb3TbaGK5lZ9/wB+ue8K6xaeA9Ne3vLdX1VPvzJ87y10j+Jv+EjhR/J2V9XkXuVPhPHzb36X8pq2EldDb/crB0qP5K27f7lduPn758xSjyFiilTpUyda8GR3FbZVa5grSeOqd5WMMPzlcxwfiiP7/wDuV5Xr0Hz1674hj+/Xm+vWvz19dh8L7h58pHm+qwffribz/j4eu/8AEMf3/wDcrgL/AP11eJjYHVAfa1f02D99UNhHWkkfzpXylc+4y33Dbs66fTZK5izre0/rUUpch9tSl7h09vJ8lFVrWT5KK9iNXQs57/hIP9JrodK8R14Inir/AEn/AFtdVpuv19dI/mmlhz3W21WtJL6vItK8VV09t4ji/wCetcup6kKR2zz0z7VXMf25TH8QRVmbcp2H9qf6NXMeIdUrnrzxdFBXK6x4m+1f8taCOWJW8T6lXJfav9dVnUr77VWJNPWmozV0rXJYLnyq7bTdYrxx77/Sa7PRNV+1W9bxPNxHKenW2q1cTUq4yzvqv/2lVHl8p22m65/01rp7bXP+mteP/wBsVctvFVPlN4+4erzarWDf31cx/wAJVF/z1rHvPF0X/PWsOU7qUzp5rqs25vq5i58TRVj6l4mo5Tt5it4w1L/XV4nrEn2q5rtvEOq/aq4/yJftNb8pHMFnBW3awVTsI63rOOvQpGEjsPCs/wDqa9g0GT/Rq8T0SfyLlK9X8PX3+jVcjM9L02tVJK5vR76tu2noiBYr55/aKupdD8Tw7ov3MyJvr6Khk8xHf+5/6BXzT8RfEdp401K5u4pftqWkv71H/g2V8dxL/AOLHx/cHGPfeRYQu3+p/wBS/wDuVlTSf2bc71/1P/oaVT0fxdFrF/qVlcxfZUuP++KY88tr/wAS+8+5/A9fl58oXLmD+79x/uVWhkpltP5E3lS/cqzeQefbfuvv0AVpqZDJ9lohn8z91/HQ8dUWXLmTz/8ArtXN3/8Aov72tVJK2PBPhV/GnjPStKg/5eJdkv8AuVtRjeryQOijDU+1fAcP9m+APD2oaVF5EP2KF3h/9krtdD+IGia3cPZLqUCaqq/NZzSoj/8AAN/36qabGlrbJZRfJbW8Xkon+xXz3+0t8C38XW/22x+S/t/31u/8f+5vr9nwdH3IQkfbwjyQPrrZ/epM1+R+l/ELxh4ZvHhtPFuuaXNC+x0TUJfkf/c316tqXxC+LvgvQbO+1Px7qMFzcIjpYbvOdUf7jv8AJsTfXt/2bPpIfMfovRX5uQ/tF/E3/oddR/8AHP8A4iultvE3xi8TeG31iLxlefZtj/uUv0SZ0T7/AMlKWW1YfFIOY+/s1DNf2lr/AK2VYf8AfZEr8+9Y034gf8I3ba3feLb94ZvJd7b+0pfOiSX5Ed0+5spniH4M6no+q6Jb3OurqP8Aadx9md3SVHR/9x/v044CP85R933nxA8L6d/x9+ItLg/37pK5/Uvj98OtN/1vi3S/+2Mvnf8AoFfFWn/C+yn8K6rercXE+t2MsyfY0iT5ER/v/O+//virnw98CaP4j8K6xe3Nvfz3Np8++z37Ik2fJ/B8++ur+zqf85J9Oal+1t8P9O/1Et/qH/Xta/8Axdc3eftlaf8A8w/wzfv/ANfNwif+gb6838PaH4Cj8JWaX1v515fWE1zLqv2p0e0uE+4myqyT6Vb/AAx02WK00lNSS4T9zvT7S+z+N/4331vHB4frGQHeXn7UniPVP+PPTLO1/wB9nmeq0nxe8Yal/wAxhrX/AK9okT/x965LxJrmleIvsFxp9l9iuXR/tUKfP8/+xsp+j2Mt1s8i0lf/AIAlepDC4Xk+E7aZ6F4b8da/JN+91q8n/wC3hK9j8E6je31s8tzdNdfP99/4P/HK8W0fwlrscP2iK1n+T/ns7/8A2Fe5eA7R9K8Nu98+zzv32/Z8i/8Aj714mYKjTj+7OqrKPsjrbr/VpWrbv+5Ssmz/AH1skrS+Yn8D1p2dfL1fgPHex8VeKLXyPHOq2n/T69dD9+Z3/wBvZTPG1rn4ra3F/wBPG+mQyfvnr5rIqX+0VZnzmBpclWczVt/uVfhkrNtpK0oa/T8LI9CqPb7j1WsNKfWL+G0/g/jq55NWdb1VPCOjpFZ/v7yb7839ytsxzCOBw5tlOBljsVCMSH4l6xb2tmmmWcvlpCmxET+OuJ0SeXQ7Ca7k+/N9x6xHsdTvtSe9vv8AU/7dWdY1X+0vJhX/AFMNfGZBl1XMcX7afwn32f46ll2D+rQn7wxNSlkm86rkOq1jwx1pW1rX7XKEUrH47SnzmxDdefW9o876dbOlm/2XzvvvWJYWtdDYWtfPY7AYXER/ewPpcHjKuH+CQzTdKSDfK7tPNM/33rrdEtfuVTs7Wuq0Sx+5XiSpUMHS5aUTq9vVxMuarI2NNtfkq+kFPto6s+XXxGK9+Z6cSFIKspHUyR1N9nrh5TTUoPHVO8j+R62H6Vj3/wB169HC0veM5SOS1iP79cNrdr89ehXlcrrEH36+q5eWB5/MeJ+J4/kevMdQ/wCPl69g8W2vyTV5RqFj/plfJY+J6lIv6P8AcrYeH98n+5VPR7X5K1b+P9zXydekfV4WqTWf8NdDp/WuY03zfkrsNKgrmhSPq8PijVhj+WirkMHy0V6HKdX1g+Od8v2nza29N1yW1rm0kpjz1+jSpRP509rKEj0iz8R/9Na27bxNLXj8Oq1pW2uVwyoHoRxR67/wl1VpvFUteeprFPfUpaj2Rv7U6HVfFUtUE1zz65u8826qbRI5aPZchh7Q6R76qc09Pe1qm8dYHVErXVX9HuvstUHjplnHL++reJ5+Kgd5Z6r/ANNat/2l/wBNq422glqz5ktM8eXOdO+pVTudYrnnnlqtNJLRqRzGleeI5f8AnrWJc+I5f+etVrmOs2aOsjtpG9DrEtE19LWPDPU3n1vE9TUmfrQlrTealhkqdTeJMlrVxI6IZK0kgrppSMJDLOSvSNBvv9HrzF4/stdVoOpVtIw5j1rRL6uqs7qvNNFvq6q21KseY6NTpNY1yL+yptKtpf8AT5k+f59m9K+P/HMj+Eby/eS0lS5d9kvz+SiJ/f8A9uvfvjHY+Z4es72D/j/h+d3ryi21K98XWf8AZ+uWUWqW33N7p9z/AIHXg4qHtuaEzp9lGpS5JnjLalZeI/8ASLG7VLxPuP8AwPVnTfGlvqtz/Y+q/wChX8P3N/8AHXDfGb4X3vw51j+0PDnm/Zpvv21cT/wmlxq1t9n1fSri1ubf/ls6P8n/AAOvh6+Uzj/hPl6uWypHvz3X2G5+xahNs3/6qatLSdV8i58q5+//AAP/AH68K0f4tJDbf2T4j/4mOlf8stSh+/F/v11UPip9Khhee7/tHR5v+PfWE/g/2HSvLlhJw908+WHnA9U1XTfP/exVQhvvM/dS/wDfdHhjxH9u2WU7732b0dP40q5rGj+X+9irzvglyTOX4CF+le5fsf6V5ni3WL2WLz0t7fZE/wDzyd6+eFvkg/dT19sfsweEf7D+GKah/wAvOpy+c/8AufwV9JkmH9tionr4CPPVieweR5f72nv5V8nlS+U9VrO68v8AdS0fYfLufNr9dgfVHyj+0z+zbd3dz/wkHhq3+1TP8lxZps/epXAeGNY16PRLzT/GPhXXtX2bHsn+y79mxNnkv/Hs/wDH6+6tSgiurbypa4+aCXTbnY/+pr2KGI+xMk+M/ENre6rpthb6V8Orrw8kO996JcTPL/3+/wDQK29Kn8e/8IGnhLT/AA7qUFm0ru9zDE++VH/g+dK+sbbXPtX+hTv+5m+RH/uVlX9je6VefuvkT+/XTHER+HlA8Pm8O/F/xB4Vh0GXwxP/AGVCkKRI/kps2fc++9aGoeAfjL4qmtpb7yk+yXH2m3864i/0d6+gfDHjBp5vslz/AAfx/wB+tt4/Lud6/wCpauGVdw+yB86ab8AfibNYXNrP4os7Kwu2ea4tkld97v8Ax/In/oFaGj/st+ILFPs6+OvsUNx9+Gzt3Tf/AOP19DpJVlE8/wCeWsZYyZfKeLaV+yFotr/yENavLr/cRIUrqdN/Zr8Eab/rbKe6/wCu1w//ALJXpkMlWXj8+sJ4yv8AziOa034a+F9O+a00Wz+X/plv/wDQ602023g/1Sqn+4myrnmeRTHn/grmlUnL7YxjWvmW9Hhb93/osv30f5Km/wBRa1T+y+Xfpd/8Apc3OrAdbLH837qrNv8Acqtv+RP9urltJXny2Mz5R8eR+X8VPEL1Qh/1dX/iRx8SNel/ill2NWaklefllL2PP/ekcFClycxftpK0raSseGStK3nr7LDyM6hq+ZVC/vv+eqb6rXN9WVc3XzV70cPSrR5Jnn/WKtGfPRMfW7qW6m+b94n9ys7mpb+T/SXqrX0GHhSow5IR5TzsROdaXPP3jQs4627aCsfTq6ewgrSrIulEv2FrXSWFr8lU7C1rpLOCvn8RVPapRH2FrXW6Va1j2Fr86V1VhBXy+Mq+6eph4k0MfyVMkdP2U/y6+XkeoPSOpn/1dMTrT3rMCnNWJfz1q3MnyPXPXknz17eDictWRTmjrB1WD79dHWLqUdeycsTyXxVY/f8A96vNL+x/0p69g8SR/I9eY30f+mV8/iondCQaVa/JWleaV5cKVNpVr9ytvyPkrxKtI9GlVnA57SrH99XYaba1iP8AuHSuh02b5Kw9gevSxUjSih4oqa2k+SijlPX+sHxR5CelUHgT0oor7Y/G5FdreP8Au1as4E9KKKzkaRNa2gT0robOzi/u0UVgdJJNax+lWtHtY/33FFFYyCPxF24gT0rFvFoorjPUiTabax+lTNax/aOlFFVExql63gT0q4lnF/doopnkSHzafB/crOurWP0ooqjMxL+FfSuZuaKKkul8ZDT0oorc9SJMnSrKUUVkbFy2robaiit4GMiteVNYfdoorrOU7Tw9M3rXZWf3koorkkbxJPF484mNuVFYusRR+H/DT3FjGsM394CiivMkehA8I1jVZ/EWpWtlqJW5tzI52OKr33hXTNQ0WWKW3+Qt0V2H9aKKz+waHjnij4T+HhbzS+Vcb/X7Q3+NeQWLTeFVM2m3U9uspcSwh/3cn+8veiiuSfwnDP4T0fwXqlxaalp9jG+La5i8/Z/zyb1j/u19F6XO93o8PmHPyUUV+fZj8R8jijA8SWcW/wC7X6A/Cz/RfA+iRR8J9li/9Aoor6fhX4pHVlfxnSal696r2N1J9jcZ4oor9JifTj3Y03V7WNtKfiiitIfEBwMP/HxXYWv+laUfM5xRRXaTIzLyFfJV8fNH92ul0r95bJu5oorGRRqeSuzpSw0UVwyAmf8A4/0q5c0UVmBQb79XIaKKmI5DJvvUy8/1aUUVcRG3p/8Aqavr9yiiuKQHyH48Y/8ACxdb/wCvis+GiiopGRMlXP4KKK+gwpw1RlULnvRRX0uHPEqmPeffNQUUV7BymvpX8FdlpVFFZzOqkdbp1dJZ/cFFFfPYg9imbGm/wV0lv9yiivl8YepSJak3UUV4sjtHr1obrRRWYGbf/wAdc3c/eoor6HB7HnVRKyNSoor0iInnXiP7j1wE3/H5RRXh1ztibdjWvCvy0UV5kjuiZt+vz1p6V9yiis5HVRNi3+5RRRWR7Udj/9k="
+              alt="Elbek Sultonov"
+              class="w-full h-full object-cover relative z-10"
+              onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+            />
+
+            <!-- Base64 kodi hali kiritilmagan holat uchun zaxira vizual ramka -->
+            <div
+              id="photo-fallback"
+              class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#0b0d26] via-[#101336] to-[#070818]"
+            >
+              <div class="w-24 h-24 rounded-full border-2 border-dashed border-cyan-400/70 flex items-center justify-center mb-4 shadow-[0_0_25px_rgba(0,243,255,0.25)]">
+                <svg class="w-11 h-11 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <p class="font-display text-sm font-bold tracking-wider text-amber-300 uppercase">ELBEK SULTONOV</p>
+              <p class="text-xs text-slate-400 mt-2 max-w-xs font-mono bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800">
+                src="RASM_BASE64_KODI_SHU_YERGA"
+              </p>
+            </div>
+
+            <!-- Pastki neon yorliq -->
+            <div class="absolute bottom-3 inset-x-3 z-20 rounded-xl bg-[#050510]/85 backdrop-blur-md border border-amber-400/40 px-4 py-2.5 flex items-center justify-between">
+              <span id="photo-caption-name" class="text-xs sm:text-sm font-bold text-white">Elbek Sultonov</span>
+              <span class="text-xs font-display font-extrabold text-amber-400 glow-gold">F12 • 16,45 m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ERISHGAN YUTUQLARI XRONOLOGIYASI (5 TA BOSQICH) -->
+    <section id="achievements" class="space-y-10">
+      <div class="text-center space-y-2">
+        <span class="inline-block text-xs font-display font-bold tracking-[0.22em] uppercase text-cyan-400">
+          2018 — 2024
+        </span>
+        <h2 id="sec-achievements-title" class="font-display text-2xl sm:text-4xl font-extrabold text-white glow-cyan">
+          Erishgan yutuqlari
+        </h2>
+      </div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Markaziy/Chap neon chiziq -->
+        <div class="timeline-line absolute left-5 sm:left-1/2 sm:-translate-x-1/2 top-2 bottom-2 w-1 rounded-full"></div>
+
+        <div id="timeline-container" class="space-y-8">
+          <!-- JS orqali 5 ta yutuq bosqichi dinamik yuklanadi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KLASSIFIKATSIYA VA PARIJ-2024 PODIUMI -->
+    <section id="podium-section" class="space-y-10">
+      <div class="text-center space-y-2">
+        <span class="inline-block text-xs font-display font-bold tracking-[0.22em] uppercase text-amber-400">
+          PARIJ-2024 • F12
+        </span>
+        <h2 id="sec-podium-title" class="font-display text-2xl sm:text-4xl font-extrabold text-white glow-gold">
+          F12 klassi va Parij-2024 finali
+        </h2>
+      </div>
+
+      <!-- F12 Klassifikatsiyasi kartochkasi -->
+      <div class="tilt-card neon-card neon-card-purple rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto">
+        <div class="tilt-glare"></div>
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-6 relative z-10">
+          <div class="shrink-0 w-20 h-20 rounded-2xl bg-purple-500/15 border border-purple-400/50 flex flex-col items-center justify-center shadow-[0_0_25px_rgba(188,19,254,0.3)]">
+            <span class="font-display text-2xl font-black text-purple-300 glow-purple">F12</span>
+            <span class="text-[10px] uppercase tracking-widest text-cyan-300 font-bold">FIELD</span>
+          </div>
+          <div class="space-y-2">
+            <h3 id="f12-heading" class="text-lg sm:text-xl font-bold text-purple-300">
+              F12 sport klassifikatsiyasi
+            </h3>
+            <p id="f12-desc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              F12 klassi — para yengil atletikada ko‘rish qobiliyati zaif bo‘lgan sportchilar uchun belgilangan sport klassifikatsiyasidir. Para-atletikada «F» harfi inglizcha Field so‘zidan olingan bo‘lib, uloqtirish va sakrash kabi musobaqalarini anglatadi. «12» raqami esa sportchining ko‘rish qobiliyati darajasini bildiradi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parij-2024 Medallar Podiumi (1-Oltin, 2-Kumush, 3-Bronza) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end max-w-5xl mx-auto pt-4">
+        <!-- 2-o'rin: Kumush (Volodymyr Ponomarenko) -->
+        <div class="tilt-card neon-card podium-silver rounded-2xl p-6 order-2 md:order-1 md:min-h-[250px] flex flex-col justify-between">
+          <div class="tilt-glare"></div>
+          <div class="space-y-3 relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-300/20 border border-slate-300 text-slate-200 font-display font-bold text-sm">
+                2
+              </span>
+              <span id="medal-silver-label" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-300/15 text-slate-200 border border-slate-300/40">
+                Kumush medal
+              </span>
+            </div>
+            <div>
+              <h4 id="silver-name" class="text-lg sm:text-xl font-bold text-white">Volodymyr Ponomarenko</h4>
+              <p id="silver-country" class="text-xs sm:text-sm text-slate-300 mt-0.5">Ukraina</p>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-400/25 flex items-baseline justify-between relative z-10">
+            <span id="result-label-2" class="text-xs uppercase tracking-wider text-slate-400">Natija</span>
+            <span id="silver-score" class="font-display text-2xl sm:text-3xl font-black text-slate-200">16,12 m</span>
+          </div>
+        </div>
+
+        <!-- 1-o'rin: Oltin (Elbek Sultonov) -->
+        <div class="tilt-card neon-card podium-gold rounded-2xl p-7 order-1 md:order-2 md:min-h-[295px] flex flex-col justify-between relative">
+          <div class="tilt-glare"></div>
+          <div class="space-y-3 relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-amber-400/25 border border-amber-400 text-amber-300 font-display font-black text-base shadow-[0_0_18px_rgba(255,215,0,0.45)]">
+                1
+              </span>
+              <span id="medal-gold-label" class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/60">
+                Oltin medal
+              </span>
+            </div>
+            <div>
+              <h4 id="gold-name" class="text-xl sm:text-2xl font-extrabold text-white glow-gold">Elbek Sultonov</h4>
+              <p id="gold-country" class="text-xs sm:text-sm text-amber-200/90 mt-0.5">O‘zbekiston</p>
+            </div>
+          </div>
+          <div class="pt-5 mt-6 border-t border-amber-400/30 flex items-baseline justify-between relative z-10">
+            <span id="result-label-1" class="text-xs uppercase tracking-wider text-amber-200/80">Natija</span>
+            <span id="gold-score" class="font-display text-3xl sm:text-4xl font-black text-amber-300 glow-gold">16,45 m</span>
+          </div>
+        </div>
+
+        <!-- 3-o'rin: Bronza (Roman Danyliuk) -->
+        <div class="tilt-card neon-card podium-bronze rounded-2xl p-6 order-3 md:min-h-[225px] flex flex-col justify-between">
+          <div class="tilt-glare"></div>
+          <div class="space-y-3 relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amber-700/25 border border-amber-600 text-amber-500 font-display font-bold text-sm">
+                3
+              </span>
+              <span id="medal-bronze-label" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-700/20 text-amber-400 border border-amber-600/45">
+                Bronza medal
+              </span>
+            </div>
+            <div>
+              <h4 id="bronze-name" class="text-lg sm:text-xl font-bold text-white">Roman Danyliuk</h4>
+              <p id="bronze-country" class="text-xs sm:text-sm text-slate-300 mt-0.5">Ukraina</p>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-amber-600/25 flex items-baseline justify-between relative z-10">
+            <span id="result-label-3" class="text-xs uppercase tracking-wider text-slate-400">Natija</span>
+            <span id="bronze-score" class="font-display text-2xl sm:text-3xl font-black text-amber-400">16,11 m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asosiy raqib mamlakatlar bloki -->
+      <div class="neon-card rounded-2xl p-6 max-w-4xl mx-auto text-center space-y-4">
+        <h3 id="rivals-title" class="text-sm sm:text-base font-bold uppercase tracking-wider text-cyan-300">
+          Asosiy raqib mamlakatlar
+        </h3>
+        <div id="rivals-list" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <!-- JS orqali 5 ta davlat chiqariladi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DAVLAT MUKOFOTLARI -->
+    <section id="awards" class="pb-10">
+      <div class="tilt-card neon-card neon-card-gold rounded-3xl p-7 sm:p-10 max-w-4xl mx-auto">
+        <div class="tilt-glare"></div>
+        <div class="relative z-10 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-400/25 pb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/50 flex items-center justify-center shadow-[0_0_20px_rgba(255,215,0,0.25)]">
+                <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                </svg>
+              </div>
+              <h2 id="awards-title" class="font-display text-xl sm:text-3xl font-extrabold text-amber-300 glow-gold">
+                Davlat mukofotlari
+              </h2>
+            </div>
+          </div>
+
+          <p id="awards-text" class="text-base sm:text-lg text-slate-100 leading-relaxed">
+            Sportdagi ulkan yutuqlari va mamlakatimiz sharafini xalqaro maydonda munosib himoya qilgani uchun Elbek Sultonov O‘zbekiston Respublikasi Prezidentining farmoni bilan “Jasorat” medali hamda “O‘zbekiston iftixori” faxriy unvoni bilan taqdirlangan.
+          </p>
+
+          <!-- Ikkita mukofot nishoni -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="rounded-2xl bg-slate-900/80 border border-amber-400/40 p-4 flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_#FFD700]"></span>
+              <span id="award-badge-1" class="font-bold text-sm sm:text-base text-amber-200">“Jasorat” medali</span>
+            </div>
+            <div class="rounded-2xl bg-slate-900/80 border border-cyan-400/40 p-4 flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#00F3FF]"></span>
+              <span id="award-badge-2" class="font-bold text-sm sm:text-base text-cyan-200">“O‘zbekiston iftixori” faxriy unvoni</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. FAQT HUJJATDAGI MA'LUMOTLAR ASOSIDA 3 TILLI LUG'AT (UZ / EN / RU)
+    // =========================================================================
+    const CONTENT = {
+      uz: {
+        motto: "CHEGARASIZ IRODA VA MATONAT RAMZLARI",
+        heroBadge: "PARIJ-2024 • F12 • 16,45 m",
+        heroName: "Elbek Sultonov",
+        heroTitle: "Yadro uloqtirish bo‘yicha Paralimpiya chempioni (Parij-2024)",
+        heroBio: "Elbek Sultonov — 1995-yil 31-dekabrda Navoiy shahrida tavallud topgan. U O‘zbekiston para yengil atletika terma jamoasi a’zosi bo‘lib, 2016-yildan buyon professional sport bilan shug‘ullanib kelmoqda.",
+        factBirthLabel: "Tavallud sanasi",
+        factBirthVal: "1995-yil 31-dekabr",
+        factCityLabel: "Tavallud joyi",
+        factCityVal: "Navoiy shahri",
+        factCareerLabel: "Professional faoliyat",
+        factCareerVal: "2016-yildan",
+        photoCaptionName: "Elbek Sultonov",
+        secAchievementsTitle: "Erishgan yutuqlari",
+        achievements: [
+          {
+            year: "2018",
+            medal: "Oltin medal",
+            type: "gold",
+            text: "2018-yil Indoneziyaning Jakarta shahrida o‘tkazilgan Para-Osiyo o‘yinlarida oltin medalni qo‘lga kiritgan."
+          },
+          {
+            year: "2019 / 2023",
+            medal: "Bronza medallari",
+            type: "bronze",
+            text: "2019-yilgi Dubay va 2023-yilgi Parij Jahon chempionatlarida bronza medali sohibi bo‘lgan."
+          },
+          {
+            year: "Tokio-2020",
+            medal: "Bronza medali",
+            type: "bronze",
+            text: "Tokio-2020 Paralimpiya o‘yinlarida bronza medalini qo‘lga kiritib, shohsupaga ko‘tarilgan."
+          },
+          {
+            year: "2022",
+            medal: "Oltin medal",
+            type: "gold",
+            text: "2022-yil Xanchjou shahrida o‘tkazilgan Para-Osiyo o‘yinlarida yana bir bor oltin medalga sazovor bo‘lgan."
+          },
+          {
+            year: "Parij-2024",
+            medal: "Oltin medal • 16,45 m",
+            type: "gold",
+            text: "2024-yil Fransiya poytaxti Parij shahrida bo‘lib o‘tgan XVII yozgi Paralimpiya o‘yinlarida erkaklar o‘rtasida yadro uloqtirishning F12 klassi bo‘yicha bahslarda ishtirok etib, 16,45 metr natija bilan oltin medalni qo‘lga kiritgan."
+          }
+        ],
+        secPodiumTitle: "F12 klassi va Parij-2024 finali",
+        f12Heading: "F12 sport klassifikatsiyasi",
+        f12Desc: "F12 klassi — para yengil atletikada ko‘rish qobiliyati zaif bo‘lgan sportchilar uchun belgilangan sport klassifikatsiyasidir. Para-atletikada «F» harfi inglizcha Field so‘zidan olingan bo‘lib, uloqtirish va sakrash kabi musobaqalarini anglatadi. «12» raqami esa sportchining ko‘rish qobiliyati darajasini bildiradi.",
+        medalGoldLabel: "Oltin medal",
+        medalSilverLabel: "Kumush medal",
+        medalBronzeLabel: "Bronza medal",
+        goldName: "Elbek Sultonov",
+        goldCountry: "O‘zbekiston",
+        goldScore: "16,45 m",
+        silverName: "Volodymyr Ponomarenko",
+        silverCountry: "Ukraina",
+        silverScore: "16,12 m",
+        bronzeName: "Roman Danyliuk",
+        bronzeCountry: "Ukraina",
+        bronzeScore: "16,11 m",
+        resultLabel: "Natija",
+        rivalsTitle: "Asosiy raqib mamlakatlar",
+        rivals: ["Ukraina", "Ispaniya", "Latviya", "Serbiya", "Janubiy Afrika Respublikasi"],
+        awardsTitle: "Davlat mukofotlari",
+        awardsText: "Sportdagi ulkan yutuqlari va mamlakatimiz sharafini xalqaro maydonda munosib himoya qilgani uchun Elbek Sultonov O‘zbekiston Respublikasi Prezidentining farmoni bilan “Jasorat” medali hamda “O‘zbekiston iftixori” faxriy unvoni bilan taqdirlangan.",
+        awardBadge1: "“Jasorat” medali",
+        awardBadge2: "“O‘zbekiston iftixori” faxriy unvoni"
+      },
+      en: {
+        motto: "SYMBOLS OF LIMITLESS WILLPOWER AND RESILIENCE",
+        heroBadge: "PARIS 2024 • F12 • 16.45 m",
+        heroName: "Elbek Sultonov",
+        heroTitle: "Paralympic Shot Put Champion (Paris 2024)",
+        heroBio: "Elbek Sultonov was born on 31 December 1995 in Navoi, Uzbekistan. He is a member of the Uzbekistan national para athletics team and has been pursuing a professional sporting career since 2016.",
+        factBirthLabel: "Date of birth",
+        factBirthVal: "31 December 1995",
+        factCityLabel: "Place of birth",
+        factCityVal: "Navoi, Uzbekistan",
+        factCareerLabel: "Professional career",
+        factCareerVal: "Since 2016",
+        photoCaptionName: "Elbek Sultonov",
+        secAchievementsTitle: "Sporting achievements",
+        achievements: [
+          {
+            year: "2018",
+            medal: "Gold medal",
+            type: "gold",
+            text: "He won a gold medal at the 2018 Asian Para Games held in Jakarta, Indonesia."
+          },
+          {
+            year: "2019 / 2023",
+            medal: "Bronze medals",
+            type: "bronze",
+            text: "He won bronze medals at the 2019 and 2023 World Para Athletics Championships held in Dubai and Paris, respectively."
+          },
+          {
+            year: "Tokyo 2020",
+            medal: "Bronze medal",
+            type: "bronze",
+            text: "He won a bronze medal at the Tokyo 2020 Paralympic Games."
+          },
+          {
+            year: "2022",
+            medal: "Gold medal",
+            type: "gold",
+            text: "He secured another gold medal at the 2022 Asian Para Games in Hangzhou, China."
+          },
+          {
+            year: "Paris 2024",
+            medal: "Gold medal • 16.45 m",
+            type: "gold",
+            text: "At the 17th Summer Paralympic Games, held in Paris, France, in 2024, competing in the men’s shot put F12 category, he won the gold medal with a throw of 16.45 metres."
+          }
+        ],
+        secPodiumTitle: "F12 Classification & Paris 2024 Final",
+        f12Heading: "F12 classification",
+        f12Desc: "F12 classification: This is a para athletics classification for athletes with visual impairments. The letter “F” stands for Field, referring to field events such as throwing and jumping, while the number “12” indicates the athlete’s level of visual impairment.",
+        medalGoldLabel: "Gold medal",
+        medalSilverLabel: "Silver medal",
+        medalBronzeLabel: "Bronze medal",
+        goldName: "Elbek Sultonov",
+        goldCountry: "Uzbekistan",
+        goldScore: "16.45 m",
+        silverName: "Volodymyr Ponomarenko",
+        silverCountry: "Ukraine",
+        silverScore: "16.12 m",
+        bronzeName: "Roman Danyliuk",
+        bronzeCountry: "Ukraine",
+        bronzeScore: "16.11 m",
+        resultLabel: "Result",
+        rivalsTitle: "Main competitors",
+        rivals: ["Ukraine", "Spain", "Latvia", "Serbia", "South Africa"],
+        awardsTitle: "State awards",
+        awardsText: "In recognition of his outstanding sporting achievements and distinguished representation of Uzbekistan on the international stage, Elbek Sultonov was awarded the “Jasorat” (Courage) medal and the honorary title of “Pride of Uzbekistan” by decree of the President of the Republic of Uzbekistan.",
+        awardBadge1: "“Jasorat” (Courage) medal",
+        awardBadge2: "Honorary title of “Pride of Uzbekistan”"
+      },
+      ru: {
+        motto: "СИМВОЛЫ БЕЗГРАНИЧНОЙ СИЛЫ ВОЛИ И СТОЙКОСТИ",
+        heroBadge: "ПАРИЖ-2024 • F12 • 16,45 м",
+        heroName: "Эльбек Султонов",
+        heroTitle: "Паралимпийский чемпион по толканию ядра (Париж-2024)",
+        heroBio: "Эльбек Султонов родился 31 декабря 1995 года в городе Навои. Он является членом национальной сборной Узбекистана по паралимпийской лёгкой атлетике и с 2016 года профессионально занимается спортом.",
+        factBirthLabel: "Дата рождения",
+        factBirthVal: "31 декабря 1995 года",
+        factCityLabel: "Место рождения",
+        factCityVal: "Город Навои",
+        factCareerLabel: "Профессиональная карьера",
+        factCareerVal: "С 2016 года",
+        photoCaptionName: "Эльбек Султонов",
+        secAchievementsTitle: "Спортивные достижения",
+        achievements: [
+          {
+            year: "2018",
+            medal: "Золотая медаль",
+            type: "gold",
+            text: "В 2018 году завоевал золотую медаль на Азиатских параиграх, проходивших в Джакарте (Индонезия)."
+          },
+          {
+            year: "2019 / 2023",
+            medal: "Бронзовые медали",
+            type: "bronze",
+            text: "Стал обладателем бронзовых медалей чемпионатов мира 2019 и 2023 годов, проходивших в Дубае и Париже соответственно."
+          },
+          {
+            year: "Токио-2020",
+            medal: "Бронзовая медаль",
+            type: "bronze",
+            text: "На Паралимпийских играх «Токио-2020» завоевал бронзовую медаль и поднялся на пьедестал почёта."
+          },
+          {
+            year: "Ханчжоу-2022 (2023)",
+            medal: "Золотая медаль",
+            type: "gold",
+            text: "На Азиатских параиграх «Ханчжоу-2022», состоявшихся в 2023 году, вновь завоевал золотую медаль."
+          },
+          {
+            year: "Париж-2024",
+            medal: "Золотая медаль • 16,45 м",
+            type: "gold",
+            text: "На XVII летних Паралимпийских играх, проходивших в 2024 году в столице Франции — Париже, выступая в соревнованиях по толканию ядра среди мужчин в классе F12, он завоевал золотую медаль с результатом 16,45 метра."
+          }
+        ],
+        secPodiumTitle: "Класс F12 и финал Париж-2024",
+        f12Heading: "Класс F12",
+        f12Desc: "Класс F12 — спортивная классификация в паралимпийской лёгкой атлетике, предназначенная для спортсменов с нарушениями зрения. Буква «F» происходит от английского слова Field и обозначает технические дисциплины лёгкой атлетики, такие как метания и прыжки. Число «12» характеризует степень нарушения зрения спортсмена.",
+        medalGoldLabel: "Золотая медаль",
+        medalSilverLabel: "Серебряная медаль",
+        medalBronzeLabel: "Бронзовая медаль",
+        goldName: "Эльбек Султонов",
+        goldCountry: "Узбекистан",
+        goldScore: "16,45 м",
+        silverName: "Владимир Пономаренко",
+        silverCountry: "Украина",
+        silverScore: "16,12 м",
+        bronzeName: "Роман Данилюк",
+        bronzeCountry: "Украина",
+        bronzeScore: "16,11 м",
+        resultLabel: "Результат",
+        rivalsTitle: "Основные соперники",
+        rivals: ["Украина", "Испания", "Латвия", "Сербия", "Южно-Африканская Республика"],
+        awardsTitle: "Государственные награды",
+        awardsText: "За выдающиеся спортивные достижения и достойное представление Узбекистана на международной арене Эльбек Султонов указом Президента Республики Узбекистан был награждён медалью «Жасорат» («Мужество») и удостоен почётного звания «Узбекистон ифтихори» («Гордость Узбекистана»).",
+        awardBadge1: "Медаль «Жасорат» («Мужество»)",
+        awardBadge2: "Почётное звание «Узбекистон ифтихори» («Гордость Узбекистана»)"
+      }
+    };
+
+    // =========================================================================
+    // 2. TILNI ALMASHTIRISH FUNKSIYASI (SAHIFANI YANGILAMASDAN)
+    // =========================================================================
+    function setLanguage(lang) {
+      const data = CONTENT[lang];
+      if (!data) return;
+
+      document.documentElement.lang = lang;
+
+      // Tugmalar aktiv holatini yangilash
+      ['uz', 'en', 'ru'].forEach((code) => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (code === lang) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Oddiy matn elementlarini yangilash
+      document.getElementById('motto-text').textContent = data.motto;
+      document.getElementById('hero-badge').textContent = data.heroBadge;
+      document.getElementById('hero-name').textContent = data.heroName;
+      document.getElementById('hero-title').textContent = data.heroTitle;
+      document.getElementById('hero-bio').textContent = data.heroBio;
+      document.getElementById('fact-birth-label').textContent = data.factBirthLabel;
+      document.getElementById('fact-birth-val').textContent = data.factBirthVal;
+      document.getElementById('fact-city-label').textContent = data.factCityLabel;
+      document.getElementById('fact-city-val').textContent = data.factCityVal;
+      document.getElementById('fact-career-label').textContent = data.factCareerLabel;
+      document.getElementById('fact-career-val').textContent = data.factCareerVal;
+      document.getElementById('photo-caption-name').textContent = data.photoCaptionName;
+
+      // Yutuqlar xronologiyasi (5 ta bosqich)
+      document.getElementById('sec-achievements-title').textContent = data.secAchievementsTitle;
+      const timelineContainer = document.getElementById('timeline-container');
+      timelineContainer.innerHTML = data.achievements
+        .map((item, idx) => {
+          const isEven = idx % 2 === 1;
+          const isGold = item.type === 'gold';
+          const badgeStyle = isGold
+            ? 'bg-amber-400/20 text-amber-300 border-amber-400/55 shadow-[0_0_15px_rgba(255,215,0,0.25)]'
+            : 'bg-amber-700/25 text-amber-400 border-amber-600/50 shadow-[0_0_15px_rgba(205,127,50,0.2)]';
+          const dotStyle = isGold
+            ? 'bg-amber-400 shadow-[0_0_16px_#FFD700]'
+            : 'bg-amber-600 shadow-[0_0_16px_#CD7F32]';
+          const cardAccent = isGold ? 'neon-card-gold' : '';
+
+          return `
+            <div class="relative flex items-center justify-between sm:justify-normal ${isEven ? 'sm:flex-row-reverse' : ''}">
+              <!-- Vaqt chizig'idagi nuqta -->
+              <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-[#050510] ${dotStyle} z-10"></div>
+
+              <!-- Kartochka -->
+              <div class="w-full pl-12 sm:pl-0 sm:w-[calc(50%-2rem)]">
+                <div class="tilt-card neon-card ${cardAccent} rounded-2xl p-5 sm:p-6">
+                  <div class="tilt-glare"></div>
+                  <div class="relative z-10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-display text-sm sm:text-base font-extrabold text-cyan-300 glow-cyan">
+                        ${idx + 1}. ${item.year}
+                      </span>
+                      <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle}">
+                        ${item.medal}
+                      </span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                      ${item.text}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // F12 klassi va Parij-2024 Podiumi
+      document.getElementById('sec-podium-title').textContent = data.secPodiumTitle;
+      document.getElementById('f12-heading').textContent = data.f12Heading;
+      document.getElementById('f12-desc').textContent = data.f12Desc;
+
+      document.getElementById('medal-gold-label').textContent = data.medalGoldLabel;
+      document.getElementById('medal-silver-label').textContent = data.medalSilverLabel;
+      document.getElementById('medal-bronze-label').textContent = data.medalBronzeLabel;
+
+      document.getElementById('gold-name').textContent = data.goldName;
+      document.getElementById('gold-country').textContent = data.goldCountry;
+      document.getElementById('gold-score').textContent = data.goldScore;
+
+      document.getElementById('silver-name').textContent = data.silverName;
+      document.getElementById('silver-country').textContent = data.silverCountry;
+      document.getElementById('silver-score').textContent = data.silverScore;
+
+      document.getElementById('bronze-name').textContent = data.bronzeName;
+      document.getElementById('bronze-country').textContent = data.bronzeCountry;
+      document.getElementById('bronze-score').textContent = data.bronzeScore;
+
+      document.getElementById('result-label-1').textContent = data.resultLabel;
+      document.getElementById('result-label-2').textContent = data.resultLabel;
+      document.getElementById('result-label-3').textContent = data.resultLabel;
+
+      // Raqib mamlakatlar
+      document.getElementById('rivals-title').textContent = data.rivalsTitle;
+      const rivalsList = document.getElementById('rivals-list');
+      rivalsList.innerHTML = data.rivals
+        .map(
+          (country) => `
+          <span class="px-4 py-2 rounded-xl bg-slate-900/85 border border-cyan-500/35 text-xs sm:text-sm font-semibold text-slate-100 shadow-[0_0_15px_rgba(0,243,255,0.1)] hover:border-cyan-400 transition-colors">
+            ${country}
+          </span>
+        `
+        )
+        .join('');
+
+      // Davlat mukofotlari
+      document.getElementById('awards-title').textContent = data.awardsTitle;
+      document.getElementById('awards-text').textContent = data.awardsText;
+      document.getElementById('award-badge-1').textContent = data.awardBadge1;
+      document.getElementById('award-badge-2').textContent = data.awardBadge2;
+
+      // Yangi yaratilgan kartochkalarga ham 3D Tilt effektini ulash
+      initTiltCards();
+    }
+
+    // =========================================================================
+    // 3. KARTOCHKALARGA INTERAKTIV 3D OG'ISH (3D TILT) EFFEKTI
+    // =========================================================================
+    function initTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach((card) => {
+        if (card.dataset.tiltBound === 'true') return;
+        card.dataset.tiltBound = 'true';
+
+        const glare = card.querySelector('.tilt-glare');
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+          if (glare) {
+            const percentX = (x / rect.width) * 100;
+            const percentY = (y / rect.height) * 100;
+            glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.16), transparent 65%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. KOSMIK YULDUZLAR ANIMATSIYASI (CANVAS)
+    // =========================================================================
+    function initStarfield() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(110, Math.floor(canvas.width / 12)) }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random() * 0.8 + 0.2,
+          speed: Math.random() * 0.25 + 0.05,
+          pulse: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach((s) => {
+          s.y -= s.speed;
+          s.pulse += 0.02;
+          if (s.y < 0) {
+            s.y = canvas.height;
+            s.x = Math.random() * canvas.width;
+          }
+          const currentAlpha = s.alpha * (0.65 + 0.35 * Math.sin(s.pulse));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(220, 245, 255, ${currentAlpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    // Sahifa yuklanganda ishga tushirish
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfield();
+      setLanguage('uz');
+    });
+  </script>
+</body>
+</html>
